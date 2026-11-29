@@ -31,7 +31,23 @@ export default function BriefWizard() {
     return true;
   };
 
-  const submit = () => {
+  const submit = async () => {
+    const details = {
+      business: f.business, about: f.about, vibes: f.vibes,
+      colours: f.colours, inspiration: f.inspiration,
+      deadline: f.deadline === 'Specific date' && f.date ? `${f.deadline} (${f.date})` : f.deadline,
+    };
+    // Primary path: store the request in the database.
+    try {
+      const res = await fetch('/api/requests', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: f.name, email: f.email, service: f.service, source: 'brief', estimate, details }),
+      });
+      if (res.ok) { setSent(true); return; }
+    } catch { /* fall through to email */ }
+
+    // Fallback: open an email draft so a lead is never lost.
     const brief = [
       `New project brief — Northdraft Studios`,
       ``,
@@ -66,8 +82,8 @@ export default function BriefWizard() {
 
         {sent ? (
           <div className="quote-price-card wizard-done">
-            <h3>Your brief is ready.</h3>
-            <p className="quote-note">We opened an email with your brief — hit send and we'll reply with next steps and a firm quote.</p>
+            <h3>Thanks — we've got your brief.</h3>
+            <p className="quote-note">We'll review it and reply with next steps and a firm quote. Talk soon!</p>
             <Link to="/" className="btn btn-primary">Back to site</Link>
           </div>
         ) : (

@@ -605,12 +605,20 @@ function Faq() {
 function Contact() {
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const name = (fd.get('name') || '').toString();
     const email = (fd.get('email') || '').toString();
     const message = (fd.get('message') || '').toString();
+    try {
+      const res = await fetch('/api/requests', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name, email, source: 'contact', details: { message } }),
+      });
+      if (res.ok) { setSent(true); return; }
+    } catch { /* fall through to email */ }
     const subject = encodeURIComponent(`New project inquiry from ${name}`);
     const bodyText = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
     window.location.href = `mailto:designs@northwork.app?subject=${subject}&body=${bodyText}`;
@@ -631,8 +639,8 @@ function Contact() {
           <div className="contact-form-wrap">
             {sent ? (
               <div className="contact-thanks">
-                <h3>Your email is ready.</h3>
-                <p>We opened a draft in your mail app — hit send and we'll get right back to you.</p>
+                <h3>Thanks — message received.</h3>
+                <p>We've got your note and we'll get right back to you.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="contact-form">
