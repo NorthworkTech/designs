@@ -64,6 +64,7 @@ function Home({ user, onOpen }) {
   return (
     <>
       {user.role === 'admin' && <RequestsInbox onConvert={() => setRefresh((n) => n + 1)} onOpen={onOpen} />}
+      {user.role === 'admin' && <AdminReviews />}
       <ProjectsList role={user.role} onOpen={onOpen} key={refresh} />
     </>
   );
@@ -219,6 +220,8 @@ function ProjectDetail({ id, user }) {
             </div>
           </div>
         )}
+
+        {user.role === 'client' && p.status === 'delivered' && <ReviewForm projectId={id} />}
       </div>
 
       <div className="proj-messages">
@@ -237,6 +240,63 @@ function ProjectDetail({ id, user }) {
           <button className="btn btn-primary" onClick={send}>Send</button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function AdminReviews() {
+  const [reviews, setReviews] = useState(null);
+  const load = () => fetch('/api/admin/reviews').then((r) => r.json()).then((d) => setReviews(d.reviews || [])).catch(() => setReviews([]));
+  useEffect(() => { load(); }, []);
+  const set = async (id, status) => {
+    await fetch('/api/admin/reviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, status }) });
+    load();
+  };
+  if (reviews === null) return null;
+  const pending = reviews.filter((r) => r.status === 'pending');
+  if (pending.length === 0) return null;
+  return (
+    <section style={{ marginBottom: '3rem' }}>
+      <h2 className="dash-h2">Reviews to approve <span className="dash-count">{pending.length}</span></h2>
+      <div className="rev-mod-list">
+        {pending.map((r) => (
+          <div className="rev-mod" key={r.id}>
+            <div className="rev-mod-stars">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</div>
+            <p className="rev-mod-body">“{r.body}”</p>
+            <div className="rev-mod-foot">
+              <span>— {r.author_name}</span>
+              <span>
+                <button className="btn btn-primary btn-sm" onClick={() => set(r.id, 'approved')}>Approve</button>{' '}
+                <button className="btn btn-ghost btn-sm" onClick={() => set(r.id, 'hidden')}>Hide</button>
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ReviewForm({ projectId }) {
+  const [rating, setRating] = useState(5);
+  const [body, setBody] = useState('');
+  const [done, setDone] = useState(false);
+  const submit = async () => {
+    if (!body.trim()) return;
+    await fetch('/api/reviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ project_id: projectId, rating, body }) });
+    setDone(true);
+  };
+  if (done) return <div className="review-form"><p className="quote-sub" style={{ fontSize: '0.95rem' }}>Thanks for the review! It’ll appear on the site once approved.</p></div>;
+  return (
+    <div className="review-form">
+      <span className="quote-label">Leave a review</span>
+      <div className="star-pick">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button key={n} className={`star ${n <= rating ? 'on' : ''}`} onClick={() => setRating(n)} aria-label={`${n} stars`}>★</button>
+        ))}
+      </div>
+      <textarea className="w-input" rows="3" placeholder="How was it working with Northdraft?" value={body} onChange={(e) => setBody(e.target.value)} />
+      <button className="btn btn-primary btn-sm" onClick={submit} style={{ alignSelf: 'flex-start' }}>Submit review</button>
     </div>
   );
 }

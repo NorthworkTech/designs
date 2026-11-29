@@ -540,7 +540,20 @@ function Products() {
   );
 }
 
+const FALLBACK_REVIEW = {
+  body: 'They were surprisingly affordable, costing significantly less than similar products on the market. Even more impressively, they arrived at my doorstep in less than two days, thanks to the efficient shipping service.',
+  author_name: 'M. Magic',
+  rating: 5,
+};
+
 function Reviews() {
+  const [review, setReview] = useState(FALLBACK_REVIEW);
+  useEffect(() => {
+    fetch('/api/reviews')
+      .then((r) => r.json())
+      .then((d) => { if (d.reviews && d.reviews.length) setReview(d.reviews[0]); })
+      .catch(() => {});
+  }, []);
   return (
     <section className="section" id="reviews">
       <Reveal className="section-head">
@@ -549,12 +562,11 @@ function Reviews() {
       </Reveal>
       <div className="reviews">
         <Reveal as="figure" className="quote">
-          <blockquote>
-            They were surprisingly affordable, costing significantly less than similar products
-            on the market. Even more impressively, they arrived at my doorstep in less than two
-            days, thanks to the efficient shipping service.
-          </blockquote>
-          <figcaption>— M. Magic</figcaption>
+          <blockquote>{review.body}</blockquote>
+          <figcaption>
+            {review.rating ? <span className="stars">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span> : null}
+            {' '}— {review.author_name || 'A happy client'}
+          </figcaption>
         </Reveal>
       </div>
     </section>

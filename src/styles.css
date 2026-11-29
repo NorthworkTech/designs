@@ -854,3 +854,16 @@ section[id] { scroll-margin-top: 60px; }
   .proj-grid { grid-template-columns: 1fr; }
   .proj-detail { grid-template-columns: 1fr; }
 }
+
+/* ---------- Reviews (stars, moderation, form) ---------- */
+.stars { color: var(--accent); letter-spacing: 1px; }
+.rev-mod-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: var(--max); margin: 0 auto; }
+.rev-mod { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
+.rev-mod-stars { color: var(--accent); margin-bottom: 0.5rem; }
+.rev-mod-body { font-family: "EB Garamond", serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 1rem; }
+.rev-mod-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.85rem; color: var(--faint); flex-wrap: wrap; }
+.review-form { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.7rem; }
+.star-pick { display: flex; gap: 0.2rem; }
+.star { background: none; border: none; font-size: 1.5rem; color: var(--line-strong); cursor: pointer; padding: 0; line-height: 1; }
+.star.on { color: var(--accent); }
+@media (max-width: 760px) { .rev-mod-list { grid-template-columns: 1fr; } }
