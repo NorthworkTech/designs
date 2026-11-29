@@ -55,14 +55,14 @@ export default function Palette() {
       <main className="quote-main">
         <div className="quote-intro">
           <p className="eyebrow">Free Tool</p>
-          <h1>Colour palette generator.</h1>
+          <h1>Color palette generator.</h1>
           <p className="quote-sub">Press <b>Generate</b> (or the spacebar) for a fresh palette. Click a swatch to copy its hex; lock the ones you love.</p>
         </div>
 
         <div className="palette">
           {colors.map((c, i) => (
             <div className="swatch" key={i} style={{ background: c, color: light(c) ? '#1d1e22' : '#fff' }}>
-              <button className="swatch-lock" onClick={() => setLocks((l) => l.map((x, j) => (j === i ? !x : x)))} aria-label="Lock colour">
+              <button className="swatch-lock" onClick={() => setLocks((l) => l.map((x, j) => (j === i ? !x : x)))} aria-label="Lock color">
                 {locks[i] ? '🔒' : '🔓'}
               </button>
               <button className="swatch-hex" onClick={() => copy(c, i)}>{copied === i ? 'Copied!' : c}</button>

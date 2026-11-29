@@ -91,7 +91,7 @@ export default function GuidePocket() {
 
         <div className="gp-spec">
           <span className="quote-label">Pocket spec</span>
-          <p>Pocket is a <strong>1-bit, 480×800 e-ink</strong> device. We design high-contrast, dither-aware artwork that stays crisp on its paper-like screen — no guesswork, no muddy greys.</p>
+          <p>Pocket is a <strong>1-bit, 480×800 e-ink</strong> device. We design high-contrast, dither-aware artwork that stays crisp on its paper-like screen — no guesswork, no muddy grays.</p>
         </div>
 
         <p className="tools-cta">Building on Guide or Pocket? <Link to="/start?service=Something%20else">Tell us what you need →</Link></p>

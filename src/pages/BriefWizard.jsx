@@ -55,7 +55,7 @@ export default function BriefWizard() {
       `Business: ${f.business}`,
       `About: ${f.about}`,
       `Style: ${f.vibes.join(', ') || '—'}`,
-      `Colours: ${f.colours || '—'}`,
+      `Colors: ${f.colours || '—'}`,
       `Inspiration: ${f.inspiration || '—'}`,
       `Deadline: ${f.deadline}${f.deadline === 'Specific date' && f.date ? ` (${f.date})` : ''}`,
       estimate ? `Quote estimate: ${estimate}` : null,
@@ -132,7 +132,7 @@ export default function BriefWizard() {
                     </div>
                   </div>
                   <div className="quote-field">
-                    <label className="quote-label" htmlFor="col">Colours you like (optional)</label>
+                    <label className="quote-label" htmlFor="col">Colors you like (optional)</label>
                     <input id="col" className="w-input" value={f.colours} onChange={(e) => set('colours', e.target.value)} placeholder="e.g. deep blue + warm neutrals, or a hex code" />
                   </div>
                 </>

@@ -20,7 +20,7 @@ const SERVICES = [
       ] },
       { id: 'kit', label: 'Brand kit', choices: [
         { label: 'Logo files only', add: [0, 0] },
-        { label: '+ Colours & fonts', add: [60, 120] },
+        { label: '+ Colors & fonts', add: [60, 120] },
         { label: 'Full brand kit', add: [160, 350] },
       ] },
     ],

@@ -8,6 +8,7 @@ import FontPairing from './pages/tools/FontPairing.jsx';
 import LogoMockup from './pages/tools/LogoMockup.jsx';
 import KitExport from './pages/tools/KitExport.jsx';
 import GuidePocket from './pages/GuidePocket.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 
 /* Editable: shown in the hero availability pill */
 const AVAILABILITY = 'December 3';
@@ -140,6 +141,7 @@ function Nav() {
           <a href="#reviews">Reviews</a>
           <a href="#faq">FAQ</a>
           <Link to="/tools">Tools</Link>
+          <Link to="/portal">Portal</Link>
           <a href="#contact">Contact</a>
         </nav>
         <Link to="/quote" className="nav-cta">Get a Quote</Link>
@@ -726,6 +728,9 @@ export default function App() {
       <Route path="/tools/mockup" element={<LogoMockup />} />
       <Route path="/tools/kit" element={<KitExport />} />
       <Route path="/guide-pocket" element={<GuidePocket />} />
+      <Route path="/portal" element={<Dashboard />} />
+      <Route path="/admin" element={<Dashboard />} />
+      <Route path="/designer" element={<Dashboard />} />
     </Routes>
   );
 }

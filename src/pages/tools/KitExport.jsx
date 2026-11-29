@@ -37,7 +37,7 @@ export default function KitExport() {
     }
     if (tab === 'Canva') {
       return [
-        'Brand colours (paste into Canva → Brand Kit → Colours):',
+        'Brand colors (paste into Canva → Brand Kit → Colors):',
         ...colors.map((c) => `  ${c}`),
         '',
         'Fonts (Canva → Brand Kit → Fonts):',
@@ -65,13 +65,13 @@ export default function KitExport() {
       <main className="quote-main">
         <div className="quote-intro">
           <p className="eyebrow">Free Tool</p>
-          <h1>Colour &amp; font kit export.</h1>
-          <p className="quote-sub">Set your brand colours and fonts, then export ready-to-paste styles for Figma, Canva, CSS and Word.</p>
+          <h1>Color &amp; font kit export.</h1>
+          <p className="quote-sub">Set your brand colors and fonts, then export ready-to-paste styles for Figma, Canva, CSS and Word.</p>
         </div>
 
         <div className="kit-grid">
           <div className="kit-inputs">
-            <span className="quote-label">Colours</span>
+            <span className="quote-label">Colors</span>
             <div className="kit-colors">
               {colors.map((c, i) => (
                 <label className="kit-color" key={i}>
