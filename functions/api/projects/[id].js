@@ -7,7 +7,7 @@ export async function onRequestGet({ request, env, params }) {
   if (!u) return err(401);
   const sql = neon(env.DATABASE_URL);
   const p = (await sql`
-    SELECT p.*, c.name AS client_name, c.email AS client_email, d.name AS designer_name
+    SELECT p.*, c.name AS client_name, d.name AS designer_name
     FROM projects p LEFT JOIN users c ON c.id = p.client_user_id LEFT JOIN users d ON d.id = p.designer_user_id
     WHERE p.id = ${params.id}`)[0];
   if (!p) return err(404);
