@@ -142,6 +142,7 @@ function ProjectDetail({ id, user }) {
   const [data, setData] = useState(null);
   const [designerEmail, setDesignerEmail] = useState('');
   const [msg, setMsg] = useState('');
+  const [tab, setTab] = useState('overview');
 
   const load = useCallback(() => {
     fetch(`/api/projects/${id}`).then((r) => r.json()).then(setData).catch(() => setData({ error: true }));
@@ -179,7 +180,21 @@ function ProjectDetail({ id, user }) {
   const revClass = used >= inc ? 'rev-over' : used >= inc - 5 ? 'rev-warn' : used >= inc - 10 ? 'rev-soft' : '';
 
   return (
-    <div className="proj-detail">
+    <>
+      <div className="proj-tabs">
+        {['overview', 'moodboard', 'deliverables', 'proofs'].map((t) => (
+          <button key={t} className={`proj-tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
+            {t[0].toUpperCase() + t.slice(1)}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'moodboard' && <Moodboard id={id} />}
+      {tab === 'deliverables' && <Deliverables id={id} canManage={canManage} />}
+      {tab === 'proofs' && <Proofs id={id} user={user} />}
+
+      {tab === 'overview' && (
+      <div className="proj-detail">
       <div className="proj-main">
         <h2 className="proj-name">{p.title}</h2>
         <p className="proj-sub">{p.service || '—'}{p.client_name ? ` · ${p.client_name}` : ''}{p.designer_name ? ` · Designer: ${p.designer_name}` : ''}</p>
@@ -241,6 +256,8 @@ function ProjectDetail({ id, user }) {
         </div>
       </div>
     </div>
+      )}
+    </>
   );
 }
 
@@ -297,6 +314,160 @@ function ReviewForm({ projectId }) {
       </div>
       <textarea className="w-input" rows="3" placeholder="How was it working with Northdraft?" value={body} onChange={(e) => setBody(e.target.value)} />
       <button className="btn btn-primary btn-sm" onClick={submit} style={{ alignSelf: 'flex-start' }}>Submit review</button>
+    </div>
+  );
+}
+
+function AddRow({ onAdd, fields, label }) {
+  const [vals, setVals] = useState({});
+  const submit = async () => {
+    const ok = await onAdd(vals);
+    if (ok) setVals({});
+  };
+  return (
+    <div className="add-row">
+      {fields.map((f) => (
+        <input key={f.name} className="w-input" placeholder={f.placeholder} value={vals[f.name] || ''}
+          onChange={(e) => setVals((v) => ({ ...v, [f.name]: e.target.value }))} />
+      ))}
+      <button className="btn btn-primary btn-sm" onClick={submit}>{label}</button>
+    </div>
+  );
+}
+
+function Moodboard({ id }) {
+  const [items, setItems] = useState(null);
+  const load = () => fetch(`/api/projects/${id}/moodboard`).then((r) => r.json()).then((d) => setItems(d.items || [])).catch(() => setItems([]));
+  useEffect(() => { load(); }, [id]);
+  const add = async (v) => {
+    const res = await fetch(`/api/projects/${id}/moodboard`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ image_url: v.image_url, note: v.note }) });
+    if (res.ok) { load(); return true; }
+    return false;
+  };
+  return (
+    <div className="panel">
+      <h2 className="dash-h2">Moodboard</h2>
+      <AddRow onAdd={add} label="Add" fields={[{ name: 'image_url', placeholder: 'Image URL (https://…)' }, { name: 'note', placeholder: 'Note (optional)' }]} />
+      {items === null ? <p className="quote-sub">Loading…</p> : items.length === 0 ? <p className="quote-sub">Nothing pinned yet. Add images that capture the vibe.</p> : (
+        <div className="mood-grid">
+          {items.map((m) => (
+            <figure className="mood-item" key={m.id}>
+              <img src={m.image_url} alt={m.note || 'moodboard'} loading="lazy" />
+              {m.note && <figcaption>{m.note}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Deliverables({ id, canManage }) {
+  const [files, setFiles] = useState(null);
+  const load = () => fetch(`/api/projects/${id}/files`).then((r) => r.json()).then((d) => setFiles(d.files || [])).catch(() => setFiles([]));
+  useEffect(() => { load(); }, [id]);
+  const add = async (v) => {
+    const res = await fetch(`/api/projects/${id}/files`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: v.name, url: v.url, kind: v.kind || 'file' }) });
+    if (res.ok) { load(); return true; }
+    return false;
+  };
+  return (
+    <div className="panel">
+      <h2 className="dash-h2">Deliverables</h2>
+      {canManage && <AddRow onAdd={add} label="Add file" fields={[{ name: 'name', placeholder: 'Name (e.g. Logo — SVG)' }, { name: 'url', placeholder: 'Download URL (https://…)' }, { name: 'kind', placeholder: 'Kind (logo, pdf…)' }]} />}
+      {files === null ? <p className="quote-sub">Loading…</p> : files.length === 0 ? <p className="quote-sub">No files yet. Final assets will show up here to download.</p> : (
+        <div className="file-list">
+          {files.map((f) => (
+            <a className="file-row reveal in" href={f.url} target="_blank" rel="noopener noreferrer" key={f.id}>
+              <span className="file-kind">{f.kind || 'file'}</span>
+              <span className="file-name">{f.name}</span>
+              <span className="file-dl">Download ↓</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Proofs({ id, user }) {
+  const [proofs, setProofs] = useState(null);
+  const [active, setActive] = useState(null);
+  const canManage = user.role === 'admin' || user.role === 'designer';
+  const load = () => fetch(`/api/projects/${id}/proofs`).then((r) => r.json()).then((d) => { setProofs(d.proofs || []); if (d.proofs && d.proofs[0] && active == null) setActive(d.proofs[0].id); }).catch(() => setProofs([]));
+  useEffect(() => { load(); }, [id]);
+  const add = async (v) => {
+    const res = await fetch(`/api/projects/${id}/proofs`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: v.title, image_url: v.image_url }) });
+    if (res.ok) { setActive(null); load(); return true; }
+    return false;
+  };
+  const proof = (proofs || []).find((p) => p.id === active);
+  return (
+    <div className="panel">
+      <h2 className="dash-h2">Proof &amp; approve</h2>
+      {canManage && <AddRow onAdd={add} label="Add proof" fields={[{ name: 'title', placeholder: 'Title (optional)' }, { name: 'image_url', placeholder: 'Proof image URL (https://…)' }]} />}
+      {proofs === null ? <p className="quote-sub">Loading…</p> : proofs.length === 0 ? <p className="quote-sub">No proofs yet. Designers post versions here for review.</p> : (
+        <>
+          <div className="proof-versions">
+            {proofs.map((p) => (
+              <button key={p.id} className={`chip ${active === p.id ? 'active' : ''}`} onClick={() => setActive(p.id)}>
+                v{p.version}{p.approved_at ? ' ✓' : ''}
+              </button>
+            ))}
+          </div>
+          {proof && <ProofView key={proof.id} proof={proof} user={user} onChange={load} />}
+        </>
+      )}
+    </div>
+  );
+}
+
+function ProofView({ proof, user, onChange }) {
+  const [comments, setComments] = useState([]);
+  const [pending, setPending] = useState(null); // {x,y}
+  const [text, setText] = useState('');
+  const load = () => fetch(`/api/proofs/${proof.id}/comments`).then((r) => r.json()).then((d) => setComments(d.comments || [])).catch(() => setComments([]));
+  useEffect(() => { load(); }, [proof.id]);
+
+  const placePin = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setPending({ x, y }); setText('');
+  };
+  const addComment = async () => {
+    if (!pending || !text.trim()) return;
+    await fetch(`/api/proofs/${proof.id}/comments`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ x: pending.x, y: pending.y, body: text }) });
+    setPending(null); setText(''); load();
+  };
+  const approve = async () => { await fetch(`/api/proofs/${proof.id}/approve`, { method: 'POST' }); onChange(); };
+
+  return (
+    <div className="proof-view">
+      <div className="proof-stage" onClick={placePin}>
+        <img src={proof.image_url} alt={proof.title || 'proof'} />
+        {comments.map((c, i) => (
+          <span className="pin" key={c.id} style={{ left: `${c.x}%`, top: `${c.y}%` }} title={`${c.author_name}: ${c.body}`}>{i + 1}</span>
+        ))}
+        {pending && <span className="pin pin-new" style={{ left: `${pending.x}%`, top: `${pending.y}%` }}>+</span>}
+      </div>
+      {pending && (
+        <div className="pin-compose">
+          <input className="w-input" autoFocus placeholder="Comment on this spot…" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addComment()} />
+          <button className="btn btn-primary btn-sm" onClick={addComment}>Pin</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => setPending(null)}>Cancel</button>
+        </div>
+      )}
+      <p className="quote-sub" style={{ fontSize: '0.9rem' }}>Click anywhere on the proof to pin a comment.</p>
+      <ol className="pin-list">
+        {comments.map((c, i) => (
+          <li key={c.id}><b>{i + 1}.</b> {c.body} <em className="pin-author">— {c.author_name}</em></li>
+        ))}
+      </ol>
+      <div className="proof-actions">
+        {proof.approved_at ? <span className="proof-approved">✓ Approved</span>
+          : (user.role === 'admin' || user.role === 'client') && <button className="btn btn-primary" onClick={approve}>Approve this version</button>}
+      </div>
     </div>
   );
 }
