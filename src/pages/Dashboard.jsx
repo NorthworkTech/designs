@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import PageShell from './PageShell.jsx';
 
 const ROLE_LABEL = { admin: 'Admin', designer: 'Designer', client: 'Client' };
+const STAGES = ['brief', 'concepts', 'revisions', 'final', 'delivered'];
+const STAGE_LABEL = { brief: 'Brief', concepts: 'Concepts', revisions: 'Revisions', final: 'Final', delivered: 'Delivered' };
 
 export default function Dashboard() {
-  const [user, setUser] = useState(undefined); // undefined = loading
+  const [user, setUser] = useState(undefined);
+  const [view, setView] = useState({ type: 'home' });
 
   useEffect(() => {
-    fetch('/api/auth/me')
-      .then((r) => r.json())
-      .then((d) => setUser(d.user))
-      .catch(() => setUser(null));
+    fetch('/api/auth/me').then((r) => r.json()).then((d) => setUser(d.user)).catch(() => setUser(null));
   }, []);
 
   const signOut = async () => {
@@ -18,71 +18,90 @@ export default function Dashboard() {
     window.location.href = '/';
   };
 
-  if (user === undefined) {
-    return <PageShell><main className="quote-main"><p className="quote-sub" style={{ textAlign: 'center' }}>Loading…</p></main></PageShell>;
-  }
+  if (user === undefined) return <Shell><p className="quote-sub" style={{ textAlign: 'center' }}>Loading…</p></Shell>;
 
   if (!user) {
     return (
-      <PageShell>
-        <main className="quote-main">
-          <div className="quote-intro">
-            <p className="eyebrow">Portal</p>
-            <h1>Your projects, in one place.</h1>
-            <p className="quote-sub">Sign in with your Northwork account to see your project status, files, and messages.</p>
-            <div className="hero-actions" style={{ justifyContent: 'center', marginTop: '1.6rem' }}>
-              <a className="btn btn-primary" href="/api/auth/login">Sign in with Northwork</a>
-            </div>
+      <Shell>
+        <div className="quote-intro">
+          <p className="eyebrow">Portal</p>
+          <h1>Your projects, in one place.</h1>
+          <p className="quote-sub">Sign in with your Northwork account to see your project status, files, and messages.</p>
+          <div className="hero-actions" style={{ justifyContent: 'center', marginTop: '1.6rem' }}>
+            <a className="btn btn-primary" href="/api/auth/login">Sign in with Northwork</a>
           </div>
-        </main>
-      </PageShell>
+        </div>
+      </Shell>
     );
   }
 
   return (
-    <PageShell>
-      <main className="quote-main">
-        <div className="dash-head">
-          <div>
-            <p className="eyebrow">{ROLE_LABEL[user.role] || 'Member'} · Portal</p>
-            <h1 className="dash-title">Hi, {user.name}.</h1>
-          </div>
+    <Shell>
+      <div className="dash-head">
+        <div>
+          <p className="eyebrow">{ROLE_LABEL[user.role] || 'Member'} · Portal</p>
+          <h1 className="dash-title">{view.type === 'project' ? 'Project' : `Hi, ${user.name}.`}</h1>
+        </div>
+        <div style={{ display: 'flex', gap: '0.6rem' }}>
+          {view.type === 'project' && <button className="btn btn-ghost" onClick={() => setView({ type: 'home' })}>← All projects</button>}
           <button className="btn btn-ghost" onClick={signOut}>Sign out</button>
         </div>
-        {user.role === 'admin' ? <AdminRequests /> : <RolePlaceholder role={user.role} />}
-      </main>
-    </PageShell>
+      </div>
+
+      {view.type === 'project'
+        ? <ProjectDetail id={view.id} user={user} />
+        : <Home user={user} onOpen={(id) => setView({ type: 'project', id })} />}
+    </Shell>
   );
 }
 
-function AdminRequests() {
-  const [state, setState] = useState({ loading: true, requests: [] });
-  useEffect(() => {
-    fetch('/api/admin/requests')
-      .then((r) => r.json())
-      .then((d) => setState({ loading: false, requests: d.requests || [] }))
-      .catch(() => setState({ loading: false, requests: [] }));
-  }, []);
+function Shell({ children }) {
+  return <PageShell><main className="quote-main">{children}</main></PageShell>;
+}
 
-  if (state.loading) return <p className="quote-sub">Loading requests…</p>;
+function Home({ user, onOpen }) {
+  const [refresh, setRefresh] = useState(0);
+  return (
+    <>
+      {user.role === 'admin' && <RequestsInbox onConvert={() => setRefresh((n) => n + 1)} onOpen={onOpen} />}
+      <ProjectsList role={user.role} onOpen={onOpen} key={refresh} />
+    </>
+  );
+}
+
+function RequestsInbox({ onConvert, onOpen }) {
+  const [reqs, setReqs] = useState(null);
+  const load = useCallback(() => {
+    fetch('/api/admin/requests').then((r) => r.json()).then((d) => setReqs(d.requests || [])).catch(() => setReqs([]));
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const convert = async (id) => {
+    const res = await fetch('/api/admin/convert', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ request_id: id }) });
+    const d = await res.json().catch(() => ({}));
+    load();
+    onConvert && onConvert();
+    if (d.project_id) onOpen(d.project_id);
+  };
+
+  if (reqs === null) return <p className="quote-sub">Loading requests…</p>;
+  const open = reqs.filter((r) => r.status === 'new');
 
   return (
-    <section>
-      <h2 className="dash-h2">Requests <span className="dash-count">{state.requests.length}</span></h2>
-      {state.requests.length === 0 ? (
-        <p className="quote-sub">No requests yet. New briefs and contact messages will appear here.</p>
+    <section style={{ marginBottom: '3rem' }}>
+      <h2 className="dash-h2">New requests <span className="dash-count">{open.length}</span></h2>
+      {open.length === 0 ? (
+        <p className="quote-sub">No new requests. Briefs and contact messages land here.</p>
       ) : (
         <div className="dash-table">
-          <div className="dash-row dash-rowhead">
-            <span>When</span><span>Name</span><span>Service</span><span>Source</span><span>Contact</span>
-          </div>
-          {state.requests.map((r) => (
+          <div className="dash-row dash-rowhead"><span>When</span><span>Name</span><span>Service</span><span>Contact</span><span /></div>
+          {open.map((r) => (
             <div className="dash-row" key={r.id}>
               <span>{new Date(r.created_at).toLocaleDateString()}</span>
               <span>{r.name || '—'}</span>
-              <span>{r.service || '—'}{r.estimate ? ` · ${r.estimate}` : ''}</span>
-              <span><em className="dash-tag">{r.source}</em></span>
+              <span>{r.service || r.source}{r.estimate ? ` · ${r.estimate}` : ''}</span>
               <span>{r.email || '—'}</span>
+              <span><button className="btn btn-primary btn-sm" onClick={() => convert(r.id)}>Convert →</button></span>
             </div>
           ))}
         </div>
@@ -91,14 +110,133 @@ function AdminRequests() {
   );
 }
 
-function RolePlaceholder({ role }) {
+function ProjectsList({ role, onOpen }) {
+  const [projects, setProjects] = useState(null);
+  useEffect(() => {
+    fetch('/api/projects').then((r) => r.json()).then((d) => setProjects(d.projects || [])).catch(() => setProjects([]));
+  }, []);
+  if (projects === null) return <p className="quote-sub">Loading projects…</p>;
+
   return (
-    <div className="dash-placeholder">
-      <p className="quote-sub">
-        {role === 'designer'
-          ? 'Your assigned projects will appear here. The full designer workspace is coming next.'
-          : 'Your projects, files, and messages will appear here once your project kicks off.'}
-      </p>
+    <section>
+      <h2 className="dash-h2">Projects <span className="dash-count">{projects.length}</span></h2>
+      {projects.length === 0 ? (
+        <p className="quote-sub">{role === 'client' ? 'No projects yet. Once your project kicks off it will appear here.' : 'No projects yet.'}</p>
+      ) : (
+        <div className="proj-grid">
+          {projects.map((p) => (
+            <button className="proj-card" key={p.id} onClick={() => onOpen(p.id)}>
+              <span className={`stage-pill stage-${p.status}`}>{STAGE_LABEL[p.status]}</span>
+              <h3>{p.title}</h3>
+              <p>{p.service || '—'}{role !== 'client' && p.client_name ? ` · ${p.client_name}` : ''}</p>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ProjectDetail({ id, user }) {
+  const [data, setData] = useState(null);
+  const [designerEmail, setDesignerEmail] = useState('');
+  const [msg, setMsg] = useState('');
+
+  const load = useCallback(() => {
+    fetch(`/api/projects/${id}`).then((r) => r.json()).then(setData).catch(() => setData({ error: true }));
+  }, [id]);
+  useEffect(() => { load(); }, [load]);
+
+  if (!data) return <p className="quote-sub">Loading…</p>;
+  if (data.error || !data.project) return <p className="quote-sub">Project not found.</p>;
+  const p = data.project;
+  const canManage = user.role === 'admin' || user.role === 'designer';
+
+  const setStatus = async (status) => {
+    await fetch(`/api/projects/${id}/status`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status }) });
+    load();
+  };
+  const logRevision = async (delta) => {
+    await fetch(`/api/projects/${id}/revision`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ delta }) });
+    load();
+  };
+  const assign = async () => {
+    if (!designerEmail.trim()) return;
+    await fetch(`/api/projects/${id}/assign`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ designer_email: designerEmail.trim() }) });
+    setDesignerEmail('');
+    load();
+  };
+  const send = async () => {
+    if (!msg.trim()) return;
+    await fetch(`/api/projects/${id}/messages`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ body: msg }) });
+    setMsg('');
+    load();
+  };
+
+  const used = p.revisions_used || 0;
+  const inc = p.revisions_included || 50;
+  const revClass = used >= inc ? 'rev-over' : used >= inc - 5 ? 'rev-warn' : used >= inc - 10 ? 'rev-soft' : '';
+
+  return (
+    <div className="proj-detail">
+      <div className="proj-main">
+        <h2 className="proj-name">{p.title}</h2>
+        <p className="proj-sub">{p.service || '—'}{p.client_name ? ` · ${p.client_name}` : ''}{p.designer_name ? ` · Designer: ${p.designer_name}` : ''}</p>
+
+        <div className="stage-track">
+          {STAGES.map((s) => (
+            <button
+              key={s}
+              className={`stage-step ${p.status === s ? 'active' : ''} ${STAGES.indexOf(s) < STAGES.indexOf(p.status) ? 'done' : ''}`}
+              disabled={!canManage}
+              onClick={() => canManage && setStatus(s)}
+            >
+              {STAGE_LABEL[s]}
+            </button>
+          ))}
+        </div>
+
+        <div className={`rev-box ${revClass}`}>
+          <div>
+            <strong>{used} of {inc}</strong> major revisions used
+            {used >= inc - 5 && used < inc && <span className="rev-note"> · Approaching the limit</span>}
+            {used >= inc && <span className="rev-note"> · Limit reached — extra revisions available</span>}
+          </div>
+          {canManage && (
+            <div className="rev-actions">
+              <button className="btn btn-ghost btn-sm" onClick={() => logRevision(-1)}>−</button>
+              <button className="btn btn-ghost btn-sm" onClick={() => logRevision(1)}>Log a revision +</button>
+            </div>
+          )}
+        </div>
+
+        {user.role === 'admin' && (
+          <div className="assign-box">
+            <span className="quote-label">Assign designer</span>
+            <div className="assign-row">
+              <input className="w-input" placeholder="designer@email" value={designerEmail} onChange={(e) => setDesignerEmail(e.target.value)} />
+              <button className="btn btn-ghost" onClick={assign}>Assign</button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="proj-messages">
+        <h3 className="dash-h2" style={{ fontSize: '1.3rem' }}>Messages</h3>
+        <div className="msg-list">
+          {(data.messages || []).length === 0 && <p className="quote-sub" style={{ fontSize: '0.95rem' }}>No messages yet.</p>}
+          {(data.messages || []).map((m) => (
+            <div className={`msg ${m.author_role !== 'client' ? 'msg-staff' : ''}`} key={m.id}>
+              <div className="msg-meta">{m.author_name} · {new Date(m.created_at).toLocaleString()}</div>
+              <div className="msg-body">{m.body}</div>
+            </div>
+          ))}
+        </div>
+        <div className="msg-compose">
+          <textarea className="w-input" rows="3" placeholder="Write a message…" value={msg} onChange={(e) => setMsg(e.target.value)} />
+          <button className="btn btn-primary" onClick={send}>Send</button>
+        </div>
+      </div>
     </div>
   );
 }
