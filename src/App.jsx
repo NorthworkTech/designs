@@ -7,6 +7,7 @@ import Palette from './pages/tools/Palette.jsx';
 import FontPairing from './pages/tools/FontPairing.jsx';
 import LogoMockup from './pages/tools/LogoMockup.jsx';
 import KitExport from './pages/tools/KitExport.jsx';
+import BrandAssets from './pages/tools/BrandAssets.jsx';
 import GuidePocket from './pages/GuidePocket.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 
@@ -740,6 +741,7 @@ export default function App() {
       <Route path="/tools/fonts" element={<FontPairing />} />
       <Route path="/tools/mockup" element={<LogoMockup />} />
       <Route path="/tools/kit" element={<KitExport />} />
+      <Route path="/tools/brand-assets" element={<BrandAssets />} />
       <Route path="/guide-pocket" element={<GuidePocket />} />
       <Route path="/portal" element={<Dashboard />} />
       <Route path="/admin" element={<Dashboard />} />
