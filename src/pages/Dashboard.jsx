@@ -174,6 +174,13 @@ function ProjectDetail({ id, user }) {
     setMsg('');
     load();
   };
+  const kickoff = async () => {
+    const res = await fetch(`/api/projects/${id}/checkout`, { method: 'POST' });
+    const d = await res.json().catch(() => ({}));
+    if (d.url) window.location.href = d.url;
+    else if (d.configured === false) alert('Online payments aren’t set up yet.');
+    else alert(d.error || 'Could not start checkout.');
+  };
 
   const used = p.revisions_used || 0;
   const inc = p.revisions_included || 50;
@@ -237,6 +244,11 @@ function ProjectDetail({ id, user }) {
         )}
 
         {user.role === 'client' && p.status === 'delivered' && <ReviewForm projectId={id} />}
+
+        <div className="kickoff-box">
+          <span className="quote-label">Kickoff</span>
+          <button className="btn btn-primary btn-sm" onClick={kickoff} style={{ marginTop: '0.5rem' }}>Pay kickoff deposit</button>
+        </div>
       </div>
 
       <div className="proj-messages">

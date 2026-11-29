@@ -21,7 +21,14 @@ export async function onRequestPost(context) {
       INSERT INTO requests (name, email, service, source, estimate, details)
       VALUES (${name}, ${email}, ${service}, ${source}, ${estimate}, ${JSON.stringify(details)}::jsonb)
       RETURNING id`;
-    return json({ ok: true, id: rows[0].id });
+    const requestId = rows[0].id;
+
+    // Referral attribution (#19): a ?ref= code, carried from a cookie or the body.
+    const ref = (body.ref || refFromCookie(request) || '').toString().slice(0, 64);
+    if (ref && /^[A-Za-z0-9_-]+$/.test(ref)) {
+      await sql`INSERT INTO referrals (ref_code, request_id) VALUES (${ref}, ${requestId})`;
+    }
+    return json({ ok: true, id: requestId });
   } catch (err) {
     return json({ ok: false, error: 'server_error' }, 500);
   }
@@ -32,4 +39,9 @@ function json(obj, status = 200) {
     status,
     headers: { 'content-type': 'application/json' },
   });
+}
+
+function refFromCookie(request) {
+  const m = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)nd_ref=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : '';
 }

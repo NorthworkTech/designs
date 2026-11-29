@@ -710,6 +710,7 @@ function Footer() {
           <Link to="/quote">Get a quote</Link>
           <Link to="/tools">Free tools</Link>
           <Link to="/guide-pocket">Guide &amp; Pocket</Link>
+          <a href="https://community.northwork.app" target="_blank" rel="noopener noreferrer">Community</a>
           <a href="/#faq">FAQ</a>
         </nav>
         <a
