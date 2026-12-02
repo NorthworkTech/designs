@@ -17,28 +17,28 @@ const AVAILABILITY = 'December 3';
 const SERVICES = [
   {
     num: '01',
-    title: 'Logos & Icons',
-    body: 'Custom logo design tailored to your brand — a distinctive, professional mark that scales everywhere, from your website to your business cards.',
+    title: 'Logos & icons',
+    body: 'A custom logo built for your brand, delivered in every format you need — from your website to your business cards.',
   },
   {
     num: '02',
-    title: 'Posters & Flyers',
-    body: 'Eye-catching print designs that get noticed — bold layouts engineered to communicate your message at a glance.',
+    title: 'Posters & flyers',
+    body: 'Posters and flyers designed to communicate clearly, in print or on screen.',
   },
   {
     num: '03',
     title: 'Presentations',
-    body: 'Polished, persuasive decks that hold attention and make your ideas land with clarity and confidence.',
+    body: 'Clear, considered slide decks that hold attention.',
   },
   {
     num: '04',
     title: 'Websites',
-    body: 'Our design team builds a fabulous website tailored to your needs — all at an affordable price.',
+    body: 'A clean, professional website, tailored to your needs.',
   },
   {
     num: '05',
-    title: 'Business Cards & Stickers',
-    body: 'Our professional print team produces business cards and stickers crafted exactly to your liking.',
+    title: 'Business cards & stickers',
+    body: 'Business cards and stickers, designed and print-ready.',
   },
 ];
 
@@ -58,27 +58,27 @@ const FAQS = [
   },
   {
     q: 'How much does a custom logo cost?',
-    a: 'Every project is priced to the scope of the work, and we pride ourselves on being affordable — typically well below comparable studios. Reach out with a short description of what you need and we\'ll send a clear quote, with no obligation.',
+    a: 'Every project is priced to its scope. Send a short description of what you need and we\'ll reply with a clear quote, with no obligation.',
   },
   {
     q: 'Do you work with clients remotely?',
-    a: "Yes. We're a fully online studio and work with clients anywhere. Everything happens over email, so your location is never a barrier.",
+    a: 'Yes. We\'re a fully online studio and work with clients anywhere. Everything happens over email, so your location is never a barrier.',
   },
   {
     q: 'How does the design process work?',
-    a: 'It starts with a quick conversation about your goals, style, and any references you like. We then design initial concepts, share them with you, and refine based on your feedback until it\'s exactly right.',
+    a: 'It starts with a short conversation about your goals, style, and any references. We then design initial concepts, share them with you, and refine based on your feedback.',
   },
   {
     q: 'How many revisions do I get?',
-    a: "We work with you until you're happy with the result, refining the design based on your feedback so the final piece truly fits your brand.",
+    a: 'We work with you until the result fits your brand, refining the design based on your feedback.',
   },
   {
     q: 'What files will I receive for my logo?',
-    a: 'You\'ll receive your finished logo in the formats you need for both digital and print use, so it looks sharp everywhere — from your website and social media to business cards and signage.',
+    a: 'You\'ll receive your finished logo in the formats you need for digital and print, so it stays sharp everywhere — from your website and social media to business cards and signage.',
   },
   {
     q: 'Can you design and ship physical products?',
-    a: 'Yes. Beyond digital files, our print team can produce tangible products like business cards and stickers and ship them to you — premium quality at an affordable price.',
+    a: 'Yes. Beyond digital files, our print team can produce physical products such as business cards and stickers and ship them to you.',
   },
   {
     q: 'How do I get started?',
@@ -145,7 +145,7 @@ function Nav() {
           <Link to="/portal">Portal</Link>
           <a href="#contact">Contact</a>
         </nav>
-        <Link to="/quote" className="nav-cta">Get a Quote</Link>
+        <Link to="/quote" className="nav-cta">Get a quote</Link>
       </div>
     </header>
   );
@@ -339,12 +339,12 @@ function Hero() {
           <span className="avail-dot" /> Booking new projects · Next opening <strong>{AVAILABILITY}</strong>
         </p>
         <p className="hero-sub reveal in" style={{ transitionDelay: '520ms' }}>
-          An online graphic design studio specializing in custom logo design — plus print,
-          presentations, and websites. Professional quality, delivered at a price that makes sense.
+          An online graphic design studio. Custom logos, brand identity, print,
+          presentations, and websites.
         </p>
         <div className="hero-actions reveal in" style={{ transitionDelay: '600ms' }}>
           <Link to="/quote" className="btn btn-primary">Get an instant quote</Link>
-          <a href="#services" className="btn btn-ghost">Explore Services</a>
+          <a href="#services" className="btn btn-ghost">Explore services</a>
         </div>
         <p className="hero-meta reveal in" style={{ transitionDelay: '680ms' }}>
           Logos &nbsp;·&nbsp; Brand Identity &nbsp;·&nbsp; Print &nbsp;·&nbsp; Presentations &nbsp;·&nbsp; Websites
@@ -369,7 +369,7 @@ function Services() {
     <section className="section band-white" id="services">
       <Reveal className="section-head">
         <p className="eyebrow">Our Services</p>
-        <h2>Everything you need to look the part.</h2>
+        <h2>Everything your brand needs.</h2>
       </Reveal>
 
       <Reveal className="features">
@@ -532,17 +532,17 @@ function Products() {
         <p className="eyebrow eyebrow-light">Physical Products</p>
         <h2>From the screen to your hands.</h2>
         <p className="band-sub">
-          Beyond digital design, we deliver tangible products — printed, packaged, and shipped
-          fast. Premium quality, surprisingly affordable, at your door in days.
+          Beyond digital design, we produce and ship physical products — printed, packaged,
+          and delivered.
         </p>
-        <a href="#contact" className="btn btn-light">Get a Quote</a>
+        <a href="#contact" className="btn btn-light">Get a quote</a>
       </Reveal>
     </section>
   );
 }
 
 const FALLBACK_REVIEW = {
-  body: 'They were surprisingly affordable, costing significantly less than similar products on the market. Even more impressively, they arrived at my doorstep in less than two days, thanks to the efficient shipping service.',
+  body: 'Clear communication from start to finish, and the final work was exactly what we needed. Delivered on time.',
   author_name: 'M. Magic',
   rating: 5,
 };
@@ -645,17 +645,17 @@ function Contact() {
       <BandArt />
       <Reveal className="contact-inner">
         <p className="eyebrow eyebrow-light">Contact</p>
-        <h2>Let's build something great.</h2>
+        <h2>Start a project.</h2>
         <p className="contact-lead">
-          Have a project in mind? Send us a message below — or see our work and reach out on Dribbble.
+          Send a message, or find our work on Dribbble.
         </p>
 
         <div className="contact-cols">
           <div className="contact-form-wrap">
             {sent ? (
               <div className="contact-thanks">
-                <h3>Thanks — message received.</h3>
-                <p>We've got your note and we'll get right back to you.</p>
+                <h3>Message received.</h3>
+                <p>We'll get back to you soon.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="contact-form">

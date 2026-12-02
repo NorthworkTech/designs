@@ -74,7 +74,7 @@ export default function BriefWizard() {
         <div className="quote-intro">
           <p className="eyebrow">Project Brief</p>
           <h1>Tell us about it.</h1>
-          <p className="quote-sub">A few quick questions become a clean brief for your designer. Takes about a minute.</p>
+          <p className="quote-sub">A few questions become a clear brief for your designer.</p>
           {estimate && (
             <p className="brief-estimate">From your quote · <strong>{presetService}</strong> · {estimate}</p>
           )}
@@ -82,8 +82,8 @@ export default function BriefWizard() {
 
         {sent ? (
           <div className="quote-price-card wizard-done">
-            <h3>Thanks — we've got your brief.</h3>
-            <p className="quote-note">We'll review it and reply with next steps and a firm quote. Talk soon!</p>
+            <h3>Brief received.</h3>
+            <p className="quote-note">We'll review it and reply with next steps and a quote.</p>
             <Link to="/" className="btn btn-primary">Back to site</Link>
           </div>
         ) : (

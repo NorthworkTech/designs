@@ -97,7 +97,7 @@ export default function KitExport() {
               ))}
             </div>
             <pre className="kit-pre">{output}</pre>
-            <button className="btn btn-primary" onClick={copy}>{copied ? 'Copied!' : `Copy ${tab}`}</button>
+            <button className="btn btn-primary" onClick={copy}>{copied ? 'Copied' : `Copy ${tab}`}</button>
           </div>
         </div>
 

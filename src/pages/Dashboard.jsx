@@ -25,7 +25,7 @@ export default function Dashboard() {
       <Shell>
         <div className="quote-intro">
           <p className="eyebrow">Portal</p>
-          <h1>Your projects, in one place.</h1>
+          <h1>Your projects and files.</h1>
           <p className="quote-sub">Sign in with your Northwork account to see your project status, files, and messages.</p>
           <div className="hero-actions" style={{ justifyContent: 'center', marginTop: '1.6rem' }}>
             <a className="btn btn-primary" href="/api/auth/login">Sign in with Northwork</a>
@@ -40,7 +40,7 @@ export default function Dashboard() {
       <div className="dash-head">
         <div>
           <p className="eyebrow">{ROLE_LABEL[user.role] || 'Member'} · Portal</p>
-          <h1 className="dash-title">{view.type === 'project' ? 'Project' : `Hi, ${user.name}.`}</h1>
+          <h1 className="dash-title">{view.type === 'project' ? 'Project' : user.name}</h1>
         </div>
         <div style={{ display: 'flex', gap: '0.6rem' }}>
           {view.type === 'project' && <button className="btn btn-ghost" onClick={() => setView({ type: 'home' })}>← All projects</button>}
@@ -315,7 +315,7 @@ function ReviewForm({ projectId }) {
     await fetch('/api/reviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ project_id: projectId, rating, body }) });
     setDone(true);
   };
-  if (done) return <div className="review-form"><p className="quote-sub" style={{ fontSize: '0.95rem' }}>Thanks for the review! It’ll appear on the site once approved.</p></div>;
+  if (done) return <div className="review-form"><p className="quote-sub" style={{ fontSize: '0.95rem' }}>Thanks. Your review will appear on the site once approved.</p></div>;
   return (
     <div className="review-form">
       <span className="quote-label">Leave a review</span>
@@ -360,7 +360,7 @@ function Moodboard({ id }) {
     <div className="panel">
       <h2 className="dash-h2">Moodboard</h2>
       <AddRow onAdd={add} label="Add" fields={[{ name: 'image_url', placeholder: 'Image URL (https://…)' }, { name: 'note', placeholder: 'Note (optional)' }]} />
-      {items === null ? <p className="quote-sub">Loading…</p> : items.length === 0 ? <p className="quote-sub">Nothing pinned yet. Add images that capture the vibe.</p> : (
+      {items === null ? <p className="quote-sub">Loading…</p> : items.length === 0 ? <p className="quote-sub">Nothing pinned yet. Add images that capture the direction.</p> : (
         <div className="mood-grid">
           {items.map((m) => (
             <figure className="mood-item" key={m.id}>
@@ -387,7 +387,7 @@ function Deliverables({ id, canManage }) {
     <div className="panel">
       <h2 className="dash-h2">Deliverables</h2>
       {canManage && <AddRow onAdd={add} label="Add file" fields={[{ name: 'name', placeholder: 'Name (e.g. Logo — SVG)' }, { name: 'url', placeholder: 'Download URL (https://…)' }, { name: 'kind', placeholder: 'Kind (logo, pdf…)' }]} />}
-      {files === null ? <p className="quote-sub">Loading…</p> : files.length === 0 ? <p className="quote-sub">No files yet. Final assets will show up here to download.</p> : (
+      {files === null ? <p className="quote-sub">Loading…</p> : files.length === 0 ? <p className="quote-sub">No files yet. Final assets will appear here to download.</p> : (
         <div className="file-list">
           {files.map((f) => (
             <a className="file-row reveal in" href={f.url} target="_blank" rel="noopener noreferrer" key={f.id}>

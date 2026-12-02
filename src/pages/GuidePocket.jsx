@@ -45,7 +45,7 @@ const OFFERINGS = [
   },
   {
     title: 'Store screenshots',
-    body: 'Scroll-stopping store screenshots that explain the app at a glance and lift installs — framed, captioned, and on-brand.',
+    body: 'Store screenshots that explain the app at a glance — framed, captioned, and on-brand.',
     art: (
       <svg viewBox="0 0 320 200" className="gp-art" aria-hidden="true">
         <defs>
@@ -91,7 +91,7 @@ export default function GuidePocket() {
 
         <div className="gp-spec">
           <span className="quote-label">Pocket spec</span>
-          <p>Pocket is a <strong>1-bit, 480×800 e-ink</strong> device. We design high-contrast, dither-aware artwork that stays crisp on its paper-like screen — no guesswork, no muddy grays.</p>
+          <p>Pocket is a <strong>1-bit, 480×800 e-ink</strong> device. We design high-contrast, dither-aware artwork that stays crisp on its paper-like screen.</p>
         </div>
 
         <p className="tools-cta">Building on Guide or Pocket? <Link to="/start?service=Something%20else">Tell us what you need →</Link></p>

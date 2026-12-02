@@ -56,7 +56,7 @@ export default function Palette() {
         <div className="quote-intro">
           <p className="eyebrow">Free Tool</p>
           <h1>Color palette generator.</h1>
-          <p className="quote-sub">Press <b>Generate</b> (or the spacebar) for a fresh palette. Click a swatch to copy its hex; lock the ones you love.</p>
+          <p className="quote-sub">Press <b>Generate</b> (or the spacebar) for a fresh palette. Click a swatch to copy its hex; lock the ones you want to keep.</p>
         </div>
 
         <div className="palette">
@@ -65,7 +65,7 @@ export default function Palette() {
               <button className="swatch-lock" onClick={() => setLocks((l) => l.map((x, j) => (j === i ? !x : x)))} aria-label="Lock color">
                 {locks[i] ? '🔒' : '🔓'}
               </button>
-              <button className="swatch-hex" onClick={() => copy(c, i)}>{copied === i ? 'Copied!' : c}</button>
+              <button className="swatch-hex" onClick={() => copy(c, i)}>{copied === i ? 'Copied' : c}</button>
             </div>
           ))}
         </div>

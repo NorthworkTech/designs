@@ -17,7 +17,7 @@ export default function LogoMockup() {
         <div className="quote-intro">
           <p className="eyebrow">Free Tool</p>
           <h1>Logo mockup previewer.</h1>
-          <p className="quote-sub">Drop in a logo (PNG with transparency works best) and see it in the wild.</p>
+          <p className="quote-sub">Drop in a logo (PNG with transparency works best) and see it in context.</p>
         </div>
 
         <div className="mockup-upload">
@@ -51,7 +51,7 @@ export default function LogoMockup() {
           </figure>
         </div>
 
-        <p className="tools-cta">Want a logo that looks this good everywhere? <Link to="/start">Start a project →</Link></p>
+        <p className="tools-cta">Want a logo that works everywhere? <Link to="/start">Start a project →</Link></p>
       </main>
     </PageShell>
   );

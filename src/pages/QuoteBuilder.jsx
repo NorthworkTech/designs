@@ -28,7 +28,7 @@ const SERVICES = [
   {
     key: 'print',
     title: 'Poster / Flyer',
-    blurb: 'Eye-catching print, ready for the press.',
+    blurb: 'Print, ready for the press.',
     base: [35, 95],
     options: [
       { id: 'sides', label: 'Sides', choices: [
@@ -44,7 +44,7 @@ const SERVICES = [
   {
     key: 'deck',
     title: 'Presentation',
-    blurb: 'A polished, persuasive slide deck.',
+    blurb: 'A clear, considered slide deck.',
     base: [65, 180],
     options: [
       { id: 'slides', label: 'Slides', choices: [
@@ -78,7 +78,7 @@ const SERVICES = [
   {
     key: 'cards',
     title: 'Cards & Stickers',
-    blurb: 'Business cards and stickers, designed to your liking.',
+    blurb: 'Business cards and stickers, print-ready.',
     base: [25, 85],
     options: [
       { id: 'what', label: 'Items', choices: [
@@ -136,7 +136,7 @@ export default function QuoteBuilder() {
         <div className="quote-intro">
           <p className="eyebrow">Instant Quote</p>
           <h1>Build your quote.</h1>
-          <p className="quote-sub">Pick a service and a few options to see an instant estimate. No sign-up, no obligation.</p>
+          <p className="quote-sub">Choose a service and a few options to see an estimate.</p>
         </div>
 
         <div className="quote-grid">
@@ -186,7 +186,7 @@ export default function QuoteBuilder() {
             <div className="quote-price-card">
               <span className="quote-label">Estimated range</span>
               <div className="quote-price">{money(min)} – {money(max)}</div>
-              <p className="quote-note">A ballpark, not a bill. Your final quote is confirmed after a quick brief.</p>
+              <p className="quote-note">An estimate. Your final quote is confirmed after a short brief.</p>
               <a className="btn btn-primary quote-cta" href={`/start?service=${encodeURIComponent(service.title)}&est=${encodeURIComponent(`${money(min)} – ${money(max)}`)}`}>Start my project →</a>
               <a className="btn btn-ghost" href="/#services">See what's included</a>
             </div>

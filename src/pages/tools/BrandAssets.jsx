@@ -75,7 +75,7 @@ export default function BrandAssets() {
               <>
                 <div className="ba-sig-preview" dangerouslySetInnerHTML={{ __html: signatureHtml.replace('YOUR_LOGO_URL', logo) }} />
                 <pre className="kit-pre">{signatureHtml}</pre>
-                <button className="btn btn-primary" onClick={() => { navigator.clipboard.writeText(signatureHtml).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1400); }); }}>{copied ? 'Copied!' : 'Copy signature HTML'}</button>
+                <button className="btn btn-primary" onClick={() => { navigator.clipboard.writeText(signatureHtml).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1400); }); }}>{copied ? 'Copied' : 'Copy signature HTML'}</button>
               </>
             ) : (
               <>

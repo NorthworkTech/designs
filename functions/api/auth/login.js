@@ -4,7 +4,7 @@ import { STATE_COOKIE, ACCOUNT_SSO, cookie, randomState } from '../../_shared/au
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   if (!env.NORTHDRAFT_SSO_SECRET) {
-    return new Response('Sign-in is not configured yet.', { status: 503 });
+    return new Response('Sign in is not configured yet.', { status: 503 });
   }
   const state = randomState();
   const ret = `${url.origin}/api/auth/callback`;
