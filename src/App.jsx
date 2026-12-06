@@ -9,6 +9,7 @@ import LogoMockup from './pages/tools/LogoMockup.jsx';
 import KitExport from './pages/tools/KitExport.jsx';
 import BrandAssets from './pages/tools/BrandAssets.jsx';
 import GuidePocket from './pages/GuidePocket.jsx';
+import Work from './pages/Work.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 
 /* Editable: shown in the hero availability pill */
@@ -137,7 +138,7 @@ function Nav() {
         </a>
         <nav className="nav-links">
           <a href="#services">Services</a>
-          {CASE_STUDIES.length > 0 && <a href="#work">Work</a>}
+          <Link to="/work">Work</Link>
           <a href="#products">Products</a>
           <a href="#reviews">Reviews</a>
           <a href="#faq">FAQ</a>
@@ -807,6 +808,7 @@ function Footer() {
           Northdraft<span>Studios</span>
         </span>
         <nav className="footer-links">
+          <Link to="/work">Our work</Link>
           <Link to="/quote">Get a quote</Link>
           <Link to="/tools">Free tools</Link>
           <Link to="/guide-pocket">Guide &amp; Pocket</Link>
@@ -842,6 +844,7 @@ export default function App() {
       <Route path="/tools/kit" element={<KitExport />} />
       <Route path="/tools/brand-assets" element={<BrandAssets />} />
       <Route path="/guide-pocket" element={<GuidePocket />} />
+      <Route path="/work" element={<Work />} />
       <Route path="/portal" element={<Dashboard />} />
       <Route path="/admin" element={<Dashboard />} />
       <Route path="/designer" element={<Dashboard />} />
