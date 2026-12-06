@@ -12,7 +12,7 @@ const SHOTS = [
 ];
 
 const DID = [
-  'Designed an Apple-style home page with four focused sections.',
+  'Designed a calm, focused home page with four clear sections.',
   'Created dedicated pages for Northwork Cloud, North Space and pricing.',
   'Simplified the navigation to a slim header with a sidebar menu.',
 ];
