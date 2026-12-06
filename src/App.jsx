@@ -202,6 +202,7 @@ function ServiceArt({ index }) {
   const sans = { fontFamily: '"Bricolage Grotesque", sans-serif' };
   const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
   const sh = `url(#${G}sh)`;
+  const soft = `url(#${G}soft)`;
 
   const defs = (
     <defs>
@@ -210,125 +211,200 @@ function ServiceArt({ index }) {
         <stop offset="0.5" stopColor="#2b5cf0" />
         <stop offset="1" stopColor="#7c3aed" />
       </linearGradient>
-      <linearGradient id={`${G}v`} x1="0" y1="0" x2="0.4" y2="1">
+      <linearGradient id={`${G}v`} x1="0" y1="0" x2="0.35" y2="1">
         <stop offset="0" stopColor="#36d0f6" />
         <stop offset="0.55" stopColor="#2b5cf0" />
         <stop offset="1" stopColor="#6b27d6" />
       </linearGradient>
-      <radialGradient id={`${G}gl`} cx="0.5" cy="0.4" r="0.6">
-        <stop offset="0" stopColor="#ffffff" stopOpacity="0.35" />
+      <linearGradient id={`${G}surface`} x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0" stopColor="#f1eee7" />
+        <stop offset="1" stopColor="#ddd8cc" />
+      </linearGradient>
+      <linearGradient id={`${G}wall`} x1="0" y1="0" x2="0.9" y2="1">
+        <stop offset="0" stopColor="#f4f1ea" />
+        <stop offset="1" stopColor="#e5e0d5" />
+      </linearGradient>
+      <linearGradient id={`${G}metal`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#c6cad0" />
+        <stop offset="0.12" stopColor="#edeff2" />
+        <stop offset="0.5" stopColor="#d2d6dc" />
+        <stop offset="0.88" stopColor="#eceef1" />
+        <stop offset="1" stopColor="#bcc0c7" />
+      </linearGradient>
+      <linearGradient id={`${G}frame`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#30333a" />
+        <stop offset="0.5" stopColor="#1c1e23" />
+        <stop offset="1" stopColor="#101115" />
+      </linearGradient>
+      <linearGradient id={`${G}screen`} x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stopColor="#ffffff" />
+        <stop offset="1" stopColor="#f1f4f9" />
+      </linearGradient>
+      <radialGradient id={`${G}gl`} cx="0.32" cy="0.26" r="0.8">
+        <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
         <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
       </radialGradient>
-      <filter id={`${G}sh`} x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#161820" floodOpacity="0.22" />
+      <filter id={`${G}sh`} x="-40%" y="-40%" width="180%" height="180%">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#1a1c22" floodOpacity="0.22" />
       </filter>
-      <filter id={`${G}gr`}>
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n" />
-        <feColorMatrix in="n" type="saturate" values="0" />
+      <filter id={`${G}soft`} x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="9" stdDeviation="11" floodColor="#1a1c22" floodOpacity="0.26" />
+      </filter>
+      <filter id={`${G}blur`} x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="6" />
       </filter>
     </defs>
   );
 
-  const graphics = [
-    (
-      <g>
-        <rect width="320" height="200" fill="#efece4" />
-        <g filter={sh}><rect x="16" y="22" width="150" height="156" rx="14" fill="#ffffff" /></g>
-        <rect x="40" y="42" width="66" height="66" rx="15" fill="#14161c" />
-        <image href="/logo.png" x="50" y="52" width="46" height="46" preserveAspectRatio="xMidYMid meet" />
-        <text x="40" y="136" style={serif} fontSize="19" fontWeight="600" fill="#17181d">Northdraft</text>
-        <text x="41" y="152" style={sans} fontSize="7.5" letterSpacing="3.5" fill="#9a9992">STUDIOS</text>
-        <g filter={sh}><rect x="182" y="22" width="122" height="72" rx="12" fill="#ffffff" /></g>
-        <text x="198" y="74" style={serif} fontSize="44" fontWeight="600" fill="#17181d">Aa</text>
-        <text x="256" y="52" style={sans} fontSize="8" fill="#9a9992">EB Garamond</text>
-        <text x="256" y="66" style={sans} fontSize="8" fill="#9a9992">Bricolage</text>
-        <g filter={sh}><rect x="182" y="106" width="122" height="72" rx="12" fill="#ffffff" /></g>
-        <rect x="196" y="122" width="40" height="40" rx="9" fill="#2cd1f5" />
-        <rect x="244" y="122" width="40" height="40" rx="9" fill="#7c3aed" />
-        <circle cx="216" cy="172" r="2" fill="#c9c7c0" />
+  // 0 — Brand identity flat-lay on a desk
+  const brand = (
+    <g>
+      <rect width="320" height="200" fill={`url(#${G}surface)`} />
+      <rect width="320" height="200" fill={`url(#${G}gl)`} />
+      <g transform="rotate(7 250 112)" filter={soft}>
+        <rect x="214" y="52" width="76" height="120" rx="9" fill="#ffffff" />
+        <rect x="228" y="66" width="48" height="28" rx="5" fill="#2cd1f5" />
+        <rect x="228" y="100" width="48" height="28" rx="5" fill="#2b5cf0" />
+        <rect x="228" y="134" width="48" height="26" rx="5" fill="#7c3aed" />
       </g>
-    ),
-    (
-      <g>
-        <rect width="320" height="200" fill={`url(#${G}v)`} />
-        <circle cx="262" cy="150" r="96" fill={`url(#${G}gl)`} />
-        <circle cx="70" cy="40" r="60" fill="none" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="1.2" />
-        <text x="24" y="40" style={sans} fontSize="9" letterSpacing="2.5" fill="#ffffff" opacity="0.85">NORTHDRAFT PRESENTS</text>
-        <text x="22" y="98" style={sans} fontSize="50" fontWeight="600" fill="#ffffff" letterSpacing="-1">FORM &amp;</text>
-        <text x="22" y="146" style={sans} fontSize="50" fontWeight="600" fill="#ffffff" letterSpacing="-1" opacity="0.95">FUNCTION</text>
-        <rect x="24" y="166" width="150" height="1.5" fill="#ffffff" opacity="0.55" />
-        <text x="24" y="186" style={sans} fontSize="10" letterSpacing="1.5" fill="#ffffff" opacity="0.9">11.26 · 7PM · THE HALL</text>
-        <rect x="236" y="168" width="60" height="20" rx="10" fill="#ffffff" />
-        <text x="252" y="182" style={sans} fontSize="10" fontWeight="600" fill="#2b5cf0">RSVP</text>
-        <rect width="320" height="200" filter={`url(#${G}gr)`} opacity="0.14" style={{ mixBlendMode: 'overlay' }} />
+      <g transform="rotate(-4 120 104)" filter={soft}>
+        <rect x="44" y="28" width="150" height="152" rx="6" fill="#ffffff" />
+        <rect x="92" y="54" width="54" height="54" rx="13" fill="#14161c" />
+        <image href="/logo.png" x="100" y="62" width="38" height="38" preserveAspectRatio="xMidYMid meet" />
+        <text x="119" y="140" style={serif} fontSize="19" fontWeight="600" fill="#17181d" textAnchor="middle">Northdraft</text>
+        <text x="119" y="155" style={sans} fontSize="7" letterSpacing="4" fill="#9a9992" textAnchor="middle">STUDIOS</text>
       </g>
-    ),
-    (
-      <g>
-        <rect width="320" height="200" fill="#ffffff" />
-        <text x="24" y="40" style={serif} fontSize="22" fontWeight="600" fill="#17181d">Quarterly review</text>
-        <text x="24" y="56" style={sans} fontSize="9" fill="#8a8a90">Revenue by quarter · 2026</text>
-        <circle cx="300" cy="34" r="4" fill={`url(#${G})`} />
-        {[150, 120, 90, 60].map((y) => <line key={y} x1="24" y1={y} x2="296" y2={y} stroke="#eceae4" strokeWidth="1" />)}
-        <line x1="24" y1="150" x2="296" y2="150" stroke="#cdcbc4" strokeWidth="1.5" />
-        {[[40, 44, '#cfe0fb'], [100, 70, '#9fc0f7'], [160, 96, '#4f7df2'], [220, 122, '#2b5cf0']].map(([x, h, c], i) => (
-          <rect key={i} x={x} y={150 - h} width="40" height={h} rx="4" fill={c} />
-        ))}
-        <polyline points="60,118 120,96 180,66 240,40" fill="none" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round" />
-        {[[60, 118], [120, 96], [180, 66], [240, 40]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill="#7c3aed" />)}
-        {['Q1', 'Q2', 'Q3', 'Q4'].map((q, i) => <text key={q} x={60 + i * 60} y="164" style={sans} fontSize="8" fill="#9a9992" textAnchor="middle">{q}</text>)}
-        <text x="24" y="186" style={sans} fontSize="8" letterSpacing="1" fill="#b7b5ad">NORTHDRAFT STUDIOS</text>
-        <text x="296" y="186" style={sans} fontSize="8" fill="#b7b5ad" textAnchor="end">01 / 12</text>
+      <g transform="rotate(9 118 176)" filter={soft}>
+        <rect x="56" y="150" width="104" height="60" rx="8" fill={`url(#${G})`} />
+        <image href="/logo.png" x="68" y="162" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
+        <rect x="68" y="190" width="54" height="3" rx="1.5" fill="#ffffff" opacity="0.9" />
+        <rect x="68" y="198" width="36" height="3" rx="1.5" fill="#ffffff" opacity="0.6" />
       </g>
-    ),
-    (
-      <g>
-        <rect width="320" height="200" fill="#f4f2ec" />
-        <rect width="320" height="30" fill="#ffffff" />
-        <image href="/logo.png" x="18" y="9" width="13" height="13" preserveAspectRatio="xMidYMid meet" />
-        <text x="36" y="19" style={serif} fontSize="11" fontWeight="600" fill="#17181d">Northdraft</text>
-        <rect x="150" y="12" width="22" height="5" rx="2.5" fill="#d9d7cf" />
-        <rect x="180" y="12" width="22" height="5" rx="2.5" fill="#d9d7cf" />
-        <rect x="210" y="12" width="22" height="5" rx="2.5" fill="#d9d7cf" />
-        <rect x="266" y="7" width="40" height="16" rx="8" fill={`url(#${G})`} />
-        <text x="278" y="18" style={sans} fontSize="8" fontWeight="600" fill="#ffffff">Start</text>
-        <text x="22" y="76" style={serif} fontSize="23" fontWeight="600" fill="#17181d">Build your</text>
-        <text x="22" y="101" style={serif} fontSize="23" fontWeight="500" fontStyle="italic" fill="#2b5cf0">brand online.</text>
-        <text x="22" y="120" style={sans} fontSize="8.5" fill="#8a8a90">A clean, considered site, tailored to you.</text>
-        <rect x="22" y="128" width="78" height="20" rx="10" fill="#17181d" />
-        <text x="36" y="142" style={sans} fontSize="9" fontWeight="500" fill="#ffffff">Get started</text>
-        <g filter={sh}><rect x="196" y="48" width="104" height="100" rx="12" fill={`url(#${G})`} /></g>
-        <circle cx="248" cy="92" r="26" fill={`url(#${G}gl)`} />
-        {[22, 122, 222].map((x, i) => (
-          <g key={i} filter={sh}>
-            <rect x={x} y="162" width="80" height="30" rx="7" fill="#ffffff" />
-            <circle cx={x + 16} cy="177" r="5" fill={['#2cd1f5', '#2b5cf0', '#7c3aed'][i]} />
-            <rect x={x + 28} y="171" width="40" height="4" rx="2" fill="#dedcd5" />
-            <rect x={x + 28} y="181" width="28" height="4" rx="2" fill="#eceae4" />
-          </g>
-        ))}
+    </g>
+  );
+
+  // 1 — Framed poster on a wall
+  const poster = (
+    <g>
+      <rect width="320" height="200" fill={`url(#${G}wall)`} />
+      <rect width="320" height="200" fill={`url(#${G}gl)`} />
+      <g filter={soft}>
+        <rect x="98" y="18" width="124" height="164" rx="3" fill={`url(#${G}frame)`} />
+        <rect x="106" y="26" width="108" height="148" rx="1.5" fill="#ffffff" />
       </g>
-    ),
-    (
-      <g>
-        <rect width="320" height="200" fill="#eae7e0" />
-        <rect width="320" height="200" fill={`url(#${G}gl)`} />
-        <g transform="rotate(-7 150 104)" filter={sh}>
-          <rect x="70" y="58" width="176" height="104" rx="12" fill={`url(#${G})`} />
-          <image href="/logo.png" x="200" y="116" width="34" height="34" opacity="0.9" preserveAspectRatio="xMidYMid meet" />
-          <circle cx="110" cy="96" r="40" fill="#ffffff" opacity="0.08" />
-        </g>
-        <g transform="rotate(5 150 108)" filter={sh}>
-          <rect x="58" y="70" width="176" height="104" rx="12" fill="#ffffff" />
-          <image href="/logo.png" x="74" y="84" width="26" height="26" preserveAspectRatio="xMidYMid meet" />
-          <text x="74" y="134" style={serif} fontSize="17" fontWeight="600" fill="#17181d">Ada Rivera</text>
-          <text x="75" y="148" style={sans} fontSize="8" letterSpacing="1.2" fill="#8a8a90">CREATIVE DIRECTOR</text>
-          <rect x="74" y="156" width="60" height="2.5" rx="1.25" fill={`url(#${G})`} />
-          <text x="74" y="170" style={sans} fontSize="7.5" fill="#a7a59d">ada@studio.com · studio.com</text>
+      <clipPath id={`${G}pc`}><rect x="114" y="34" width="92" height="132" rx="1" /></clipPath>
+      <g clipPath={`url(#${G}pc)`}>
+        <rect x="114" y="34" width="92" height="132" fill={`url(#${G}v)`} />
+        <circle cx="200" cy="150" r="60" fill={`url(#${G}gl)`} opacity="0.5" />
+        <text x="122" y="54" style={sans} fontSize="5.5" letterSpacing="2" fill="#ffffff" opacity="0.85">NORTHDRAFT</text>
+        <text x="121" y="90" style={sans} fontSize="23" fontWeight="600" fill="#ffffff" letterSpacing="-0.5">FORM</text>
+        <text x="121" y="114" style={sans} fontSize="23" fontWeight="600" fill="#ffffff">&amp;</text>
+        <text x="121" y="134" style={sans} fontSize="14.5" fontWeight="600" fill="#ffffff" opacity="0.95" letterSpacing="-0.3">FUNCTION</text>
+        <rect x="122" y="144" width="58" height="1.2" fill="#ffffff" opacity="0.6" />
+        <text x="122" y="155" style={sans} fontSize="5" letterSpacing="1" fill="#ffffff" opacity="0.9">11.26 · THE HALL</text>
+      </g>
+      <polygon points="106,26 150,26 118,174 106,174" fill="#ffffff" opacity="0.07" />
+    </g>
+  );
+
+  // 2 — Presentation slide on a laptop
+  const slide = (
+    <g>
+      <rect width="320" height="200" fill={`url(#${G}surface)`} />
+      <rect width="320" height="200" fill={`url(#${G}gl)`} />
+      <ellipse cx="160" cy="170" rx="138" ry="13" fill="#15161a" opacity="0.14" filter={`url(#${G}blur)`} />
+      <g filter={soft}>
+        <rect x="52" y="14" width="216" height="126" rx="10" fill="#1b1d23" />
+      </g>
+      <rect x="60" y="22" width="200" height="110" rx="3" fill={`url(#${G}screen)`} />
+      <circle cx="160" cy="18" r="1" fill="#3a3d45" />
+      <clipPath id={`${G}sc`}><rect x="60" y="22" width="200" height="110" rx="3" /></clipPath>
+      <g clipPath={`url(#${G}sc)`}>
+        <g transform="translate(60,22)">
+          <text x="16" y="26" style={serif} fontSize="13" fontWeight="600" fill="#17181d">Quarterly review</text>
+          <text x="16" y="38" style={sans} fontSize="6" fill="#8a8a90">Revenue by quarter · 2026</text>
+          <circle cx="184" cy="22" r="3" fill={`url(#${G})`} />
+          <line x1="16" y1="96" x2="186" y2="96" stroke="#dedcd4" strokeWidth="1" />
+          {[[16, 20, '#cfe0fb'], [58, 32, '#9fc0f7'], [100, 44, '#4f7df2'], [142, 56, '#2b5cf0']].map(([x, h, c], i) => (
+            <rect key={i} x={x} y={96 - h} width="30" height={h} rx="3" fill={c} />
+          ))}
+          <polyline points="31,76 73,64 115,52 157,40" fill="none" stroke="#7c3aed" strokeWidth="1.6" strokeLinecap="round" />
+          {[[31, 76], [73, 64], [115, 52], [157, 40]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.2" fill="#7c3aed" />)}
+          {['Q1', 'Q2', 'Q3', 'Q4'].map((q, i) => <text key={q} x={31 + i * 42} y="108" style={sans} fontSize="5.5" fill="#9a9992" textAnchor="middle">{q}</text>)}
         </g>
       </g>
-    ),
-  ];
+      <path d="M32 140 H288 L302 156 Q303 160 298 160 H22 Q17 160 18 156 Z" fill={`url(#${G}metal)`} />
+      <rect x="140" y="140" width="40" height="5" rx="2.5" fill="#b9bdc4" />
+    </g>
+  );
+
+  // 3 — Website on a laptop with a phone
+  const web = (
+    <g>
+      <rect width="320" height="200" fill={`url(#${G}surface)`} />
+      <rect width="320" height="200" fill={`url(#${G}gl)`} />
+      <ellipse cx="150" cy="168" rx="130" ry="12" fill="#15161a" opacity="0.13" filter={`url(#${G}blur)`} />
+      <g filter={soft}>
+        <rect x="30" y="12" width="208" height="122" rx="9" fill="#1b1d23" />
+      </g>
+      <rect x="37" y="19" width="194" height="108" rx="3" fill="#f4f2ec" />
+      <clipPath id={`${G}wc`}><rect x="37" y="19" width="194" height="108" rx="3" /></clipPath>
+      <g clipPath={`url(#${G}wc)`}>
+        <g transform="translate(37,19)">
+        <rect width="194" height="20" fill="#ffffff" />
+        <image href="/logo.png" x="12" y="5" width="10" height="10" preserveAspectRatio="xMidYMid meet" />
+        <text x="26" y="13" style={serif} fontSize="8" fontWeight="600" fill="#17181d">Northdraft</text>
+        <rect x="150" y="6" width="34" height="9" rx="4.5" fill={`url(#${G})`} />
+        <text x="167" y="12.5" style={sans} fontSize="5" fontWeight="600" fill="#ffffff" textAnchor="middle">Start</text>
+        <text x="14" y="50" style={serif} fontSize="15" fontWeight="600" fill="#17181d">Build your</text>
+        <text x="14" y="68" style={serif} fontSize="15" fontWeight="500" fontStyle="italic" fill="#2b5cf0">brand.</text>
+        <rect x="14" y="78" width="46" height="13" rx="6.5" fill="#17181d" />
+        <text x="37" y="87" style={sans} fontSize="5.5" fontWeight="500" fill="#ffffff" textAnchor="middle">Get started</text>
+        <rect x="124" y="30" width="62" height="54" rx="8" fill={`url(#${G})`} />
+        <circle cx="155" cy="54" r="16" fill={`url(#${G}gl)`} />
+        </g>
+      </g>
+      <path d="M14 134 H262 L276 150 Q277 154 272 154 H4 Q-1 150 0 150 Z" fill={`url(#${G}metal)`} />
+      <rect x="120" y="134" width="40" height="5" rx="2.5" fill="#b9bdc4" />
+      <g filter={soft}>
+        <rect x="234" y="92" width="58" height="104" rx="12" fill="#1b1d23" />
+        <rect x="238" y="96" width="50" height="96" rx="9" fill="#ffffff" />
+      </g>
+      <rect x="252" y="99" width="22" height="3" rx="1.5" fill="#1b1d23" />
+      <clipPath id={`${G}ph`}><rect x="238" y="104" width="50" height="88" rx="2" /></clipPath>
+      <g clipPath={`url(#${G}ph)`}>
+        <rect x="238" y="104" width="50" height="34" fill={`url(#${G})`} />
+        <text x="246" y="124" style={serif} fontSize="8" fontWeight="600" fill="#ffffff">Build</text>
+        <rect x="246" y="146" width="34" height="5" rx="2.5" fill="#e4e2db" />
+        <rect x="246" y="156" width="26" height="5" rx="2.5" fill="#eceae4" />
+        <rect x="246" y="168" width="34" height="14" rx="4" fill="#17181d" />
+      </g>
+    </g>
+  );
+
+  // 4 — Business cards on a desk
+  const cards = (
+    <g>
+      <rect width="320" height="200" fill={`url(#${G}surface)`} />
+      <rect width="320" height="200" fill={`url(#${G}gl)`} />
+      <ellipse cx="156" cy="150" rx="128" ry="18" fill="#15161a" opacity="0.12" filter={`url(#${G}blur)`} />
+      <g transform="rotate(-8 150 104)" filter={soft}>
+        <rect x="74" y="54" width="176" height="104" rx="11" fill={`url(#${G})`} />
+        <image href="/logo.png" x="200" y="116" width="34" height="34" opacity="0.9" preserveAspectRatio="xMidYMid meet" />
+        <circle cx="112" cy="94" r="40" fill="#ffffff" opacity="0.08" />
+      </g>
+      <g transform="rotate(5 150 110)" filter={soft}>
+        <rect x="60" y="70" width="176" height="104" rx="11" fill="#ffffff" />
+        <image href="/logo.png" x="76" y="84" width="26" height="26" preserveAspectRatio="xMidYMid meet" />
+        <text x="76" y="134" style={serif} fontSize="17" fontWeight="600" fill="#17181d">Ada Rivera</text>
+        <text x="77" y="148" style={sans} fontSize="8" letterSpacing="1.2" fill="#8a8a90">CREATIVE DIRECTOR</text>
+        <rect x="76" y="156" width="60" height="2.5" rx="1.25" fill={`url(#${G})`} />
+        <text x="76" y="170" style={sans} fontSize="7.5" fill="#a7a59d">ada@studio.com · studio.com</text>
+      </g>
+    </g>
+  );
+
+  const graphics = [brand, poster, slide, web, cards];
 
   return (
     <svg className="service-art" viewBox="0 0 320 200" aria-hidden="true">
