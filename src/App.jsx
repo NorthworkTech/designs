@@ -192,13 +192,6 @@ function HeroArt() {
   return (
     <div className="hero-art" aria-hidden="true">
       <div className="hero-dots" />
-      <svg className="hero-rings" viewBox="0 0 600 600" fill="none">
-        <defs><BrandGrad id="hr" /></defs>
-        {[250, 200, 150, 100].map((r, i) => (
-          <circle key={r} cx="300" cy="300" r={r} stroke="url(#hr)" strokeOpacity={0.55 - i * 0.1} strokeWidth="1.4" />
-        ))}
-        <path d="M90 360 Q 200 230 300 360 T 510 360" stroke="url(#hr)" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
-      </svg>
     </div>
   );
 }
