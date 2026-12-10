@@ -900,6 +900,7 @@ section[id] { scroll-margin-top: 60px; }
 
 /* ---------- Our work ---------- */
 .work-project { max-width: 960px; margin: 0 auto; }
+.work-project + .work-project { margin-top: 4.5rem; padding-top: 4.5rem; border-top: 1px solid var(--line); }
 .work-hero {
   border-radius: 16px; overflow: hidden; cursor: pointer;
   border: 1px solid var(--line); background: var(--bg-2);
