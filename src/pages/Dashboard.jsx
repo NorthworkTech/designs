@@ -50,6 +50,71 @@ function attentionReasons(p) {
   return r;
 }
 
+const FIELD_LABELS = {
+  about: 'About the project', message: 'Message', business: 'Business / brand',
+  vibes: 'Vibes', colours: 'Colors', colors: 'Colors', deadline: 'Deadline',
+  inspiration: 'Inspiration / references', budget: 'Budget', timeline: 'Timeline',
+  pages: 'Pages', features: 'Features', audience: 'Audience', goal: 'Goal',
+};
+const PRIMARY_KEYS = ['message', 'about', 'details', 'brief', 'description'];
+const labelFor = (k) => FIELD_LABELS[k] || k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, ' ');
+
+function primaryText(details) {
+  if (!details || typeof details !== 'object') return '';
+  for (const k of PRIMARY_KEYS) {
+    if (typeof details[k] === 'string' && details[k].trim()) return details[k].trim();
+  }
+  return '';
+}
+
+// Renders a request/brief: the long message prominently, then the structured fields.
+function BriefBody({ details, estimate, service }) {
+  const d = details && typeof details === 'object' ? details : {};
+  let primaryKey = null;
+  for (const k of PRIMARY_KEYS) { if (typeof d[k] === 'string' && d[k].trim()) { primaryKey = k; break; } }
+  const primary = primaryKey ? d[primaryKey] : '';
+  const fields = Object.entries(d).filter(([k, v]) => k !== primaryKey && v != null && v !== '' && !(Array.isArray(v) && v.length === 0));
+  if (service) fields.unshift(['service', service]);
+  if (estimate) fields.unshift(['estimate', estimate]);
+
+  return (
+    <div className="brief-body">
+      {primary && (
+        <div className="req-message">
+          <span className="quote-label">{labelFor(primaryKey)}</span>
+          <blockquote>{primary}</blockquote>
+        </div>
+      )}
+      {fields.length > 0 && (
+        <dl className="brief-fields">
+          {fields.map(([k, v]) => (
+            <div key={k}>
+              <dt>{labelFor(k)}</dt>
+              <dd>{Array.isArray(v)
+                ? <span className="brief-chips">{v.map((x) => <span className="brief-chip" key={x}>{String(x)}</span>)}</span>
+                : typeof v === 'object' ? JSON.stringify(v) : String(v)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {!primary && fields.length === 0 && <p className="quote-sub" style={{ fontSize: '0.92rem' }}>No extra details were included.</p>}
+    </div>
+  );
+}
+
+function BriefPanel({ brief }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className={`brief-panel ${open ? 'open' : ''}`}>
+      <button className="brief-panel-head" onClick={() => setOpen((v) => !v)}>
+        <span className="quote-label">Client brief</span>
+        <span className="brief-panel-meta">{brief.name || brief.email || 'Request'} · {new Date(brief.created_at).toLocaleDateString()} <span className="brief-caret">{open ? '▾' : '▸'}</span></span>
+      </button>
+      {open && <BriefBody details={brief.details} estimate={brief.estimate} service={brief.service} />}
+    </div>
+  );
+}
+
 function useResource(url, enabled = true) {
   const [data, setData] = useState(null);
   const load = useCallback(() => {
@@ -373,6 +438,15 @@ function NewProjectForm({ onCreated }) {
 function RequestsSection({ requests, loading, reload, onOpen }) {
   const [tab, setTab] = useState('new');
   const [openId, setOpenId] = useState(null);
+  const [touched, setTouched] = useState(false);
+
+  // On first load, land on a tab that has something (e.g. all requests already converted).
+  useEffect(() => {
+    if (touched || loading || requests.length === 0) return;
+    const has = (s) => requests.some((r) => r.status === s);
+    if (!has('new')) setTab(has('converted') ? 'converted' : has('archived') ? 'archived' : 'new');
+  }, [loading, requests, touched]);
+  const pick = (k) => { setTouched(true); setTab(k); };
 
   const convert = async (id) => {
     const res = await fetch('/api/admin/convert', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ request_id: id }) });
@@ -396,7 +470,7 @@ function RequestsSection({ requests, loading, reload, onOpen }) {
     <section>
       <div className="sub-tabs">
         {[['new', 'New'], ['converted', 'Converted'], ['archived', 'Archived']].map(([k, label]) => (
-          <button key={k} className={`sub-tab ${tab === k ? 'active' : ''}`} onClick={() => setTab(k)}>{label} <span className="dash-count sm">{counts[k]}</span></button>
+          <button key={k} className={`sub-tab ${tab === k ? 'active' : ''}`} onClick={() => pick(k)}>{label} <span className="dash-count sm">{counts[k]}</span></button>
         ))}
       </div>
 
@@ -406,9 +480,7 @@ function RequestsSection({ requests, loading, reload, onOpen }) {
         <div className="req-list">
           {shown.map((r) => {
             const open = openId === r.id;
-            const details = r.details && typeof r.details === 'object' ? r.details : {};
-            const message = details.message ? String(details.message) : '';
-            const otherFields = Object.entries(details).filter(([k, v]) => k !== 'message' && v != null && v !== '');
+            const preview = primaryText(r.details);
             return (
               <div className={`req-card ${open ? 'open' : ''}`} key={r.id}>
                 <button className="req-main" onClick={() => setOpenId(open ? null : r.id)}>
@@ -418,23 +490,10 @@ function RequestsSection({ requests, loading, reload, onOpen }) {
                   <span className="req-contact">{r.email || '—'}</span>
                   <span className="req-caret">{open ? '▾' : '▸'}</span>
                 </button>
-                {message && !open && <button className="req-preview" onClick={() => setOpenId(r.id)}>“{message}”</button>}
+                {preview && !open && <button className="req-preview" onClick={() => setOpenId(r.id)}>“{preview}”</button>}
                 {open && (
                   <div className="req-detail">
-                    {message && (
-                      <div className="req-message">
-                        <span className="quote-label">Message</span>
-                        <blockquote>{message}</blockquote>
-                      </div>
-                    )}
-                    {otherFields.length > 0 && (
-                      <dl className="req-fields">
-                        {otherFields.map(([k, v]) => (
-                          <div key={k}><dt>{k}</dt><dd>{typeof v === 'object' ? JSON.stringify(v) : String(v)}</dd></div>
-                        ))}
-                      </dl>
-                    )}
-                    {!message && otherFields.length === 0 && <p className="quote-sub" style={{ fontSize: '0.92rem' }}>No extra details were included.</p>}
+                    <BriefBody details={r.details} estimate={r.estimate} />
                     <div className="req-actions">
                       {r.status === 'new' && <button className="btn btn-primary btn-sm" onClick={() => convert(r.id)}>Convert to project →</button>}
                       {r.status === 'new' && <button className="btn btn-ghost btn-sm" onClick={() => archive(r.id, 'archived')}>Archive</button>}
@@ -589,6 +648,8 @@ function ProjectOverview({ id, p, data, user, canManage, reload }) {
             {money(p.value_cents) && <span className="val-badge">{money(p.value_cents)}</span>}
           </div>
         </div>
+
+        {data.brief && <BriefPanel brief={data.brief} />}
 
         <div className="stage-track">
           {STAGES.map((s) => (

@@ -1068,3 +1068,18 @@ section[id] { scroll-margin-top: 60px; }
 .req-preview:hover { color: var(--ink); }
 .req-message { margin: 1rem 0; }
 .req-message blockquote { margin: 0.4rem 0 0; padding: 0.9rem 1.1rem; background: var(--bg-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--ink); line-height: 1.6; white-space: pre-wrap; }
+
+/* Brief rendering (requests + project) */
+.brief-fields { margin: 1rem 0 0; display: grid; gap: 0.7rem; }
+.brief-fields > div { display: grid; grid-template-columns: 170px 1fr; gap: 0.9rem; align-items: start; }
+.brief-fields dt { font-size: 0.78rem; color: var(--faint); padding-top: 0.1rem; }
+.brief-fields dd { margin: 0; color: var(--ink); font-size: 0.95rem; line-height: 1.55; }
+.brief-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.brief-chip { font-size: 0.78rem; background: var(--bg-2); color: var(--ink-soft); padding: 0.12rem 0.6rem; border-radius: 999px; }
+
+.brief-panel { margin: 1.4rem 0; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); padding: 1rem 1.2rem 1.2rem; }
+.brief-panel-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; background: none; border: none; cursor: pointer; text-align: left; padding: 0; }
+.brief-panel-meta { font-size: 0.82rem; color: var(--muted); }
+.brief-caret { color: var(--faint); margin-left: 0.3rem; }
+.brief-panel .req-message blockquote { background: #fff; }
+@media (max-width: 760px) { .brief-fields > div { grid-template-columns: 1fr; gap: 0.2rem; } }
