@@ -9,6 +9,13 @@ const PRIORITY_LABEL = { low: 'Low', normal: 'Normal', high: 'High' };
 /* ---------- helpers ---------- */
 const n = (v) => Number(v || 0);
 const money = (cents) => (cents == null ? null : `$${(cents / 100).toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
+const fmtSize = (bytes) => {
+  const b = Number(bytes || 0);
+  if (!b) return '';
+  if (b < 1024) return `${b} B`;
+  if (b < 1024 * 1024) return `${(b / 1024).toFixed(0)} KB`;
+  return `${(b / 1024 / 1024).toFixed(1)} MB`;
+};
 const dayMs = 86400000;
 function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
 function daysUntil(dateStr) {
@@ -832,25 +839,63 @@ function Moodboard({ id }) {
 
 function Deliverables({ id, canManage }) {
   const [files, setFiles] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [err, setErr] = useState('');
+  const [showLink, setShowLink] = useState(false);
   const load = () => fetch(`/api/projects/${id}/files`).then((r) => r.json()).then((d) => setFiles(d.files || [])).catch(() => setFiles([]));
   useEffect(() => { load(); }, [id]);
-  const add = async (v) => {
+
+  const upload = async (file) => {
+    if (!file) return;
+    setErr(''); setUploading(true);
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('name', file.name);
+    const res = await fetch(`/api/projects/${id}/files`, { method: 'POST', body: fd });
+    setUploading(false);
+    if (res.ok) load();
+    else {
+      const d = await res.json().catch(() => ({}));
+      setErr(d.error === 'too_large' ? 'That file is over the 50 MB limit.' : d.error === 'storage_not_configured' ? 'File storage isn’t set up yet.' : 'Upload failed. Try again.');
+    }
+  };
+  const addLink = async (v) => {
     const res = await fetch(`/api/projects/${id}/files`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: v.name, url: v.url, kind: v.kind || 'file' }) });
     if (res.ok) { load(); return true; }
     return false;
   };
+  const remove = async (fid) => {
+    if (!window.confirm('Remove this file?')) return;
+    await fetch(`/api/files/${fid}`, { method: 'DELETE' });
+    load();
+  };
+
   return (
     <div className="panel">
       <h2 className="dash-h2">Deliverables</h2>
-      {canManage && <AddRow onAdd={add} label="Add file" fields={[{ name: 'name', placeholder: 'Name (e.g. Logo — SVG)' }, { name: 'url', placeholder: 'Download URL (https://…)' }, { name: 'kind', placeholder: 'Kind (logo, pdf…)' }]} />}
+      {canManage && (
+        <div className="upload-box">
+          <label className={`uploader ${uploading ? 'busy' : ''}`}>
+            <input type="file" hidden disabled={uploading}
+              onChange={(e) => { const f = e.target.files[0]; upload(f); e.target.value = ''; }} />
+            <span className="uploader-ic">↑</span>
+            <span>{uploading ? 'Uploading…' : 'Upload a file'}<em>Up to 50 MB · stored securely</em></span>
+          </label>
+          <button className="link-toggle" onClick={() => setShowLink((v) => !v)}>{showLink ? 'Hide link option' : 'or add by link'}</button>
+          {showLink && <AddRow onAdd={addLink} label="Add link" fields={[{ name: 'name', placeholder: 'Name (e.g. Logo — SVG)' }, { name: 'url', placeholder: 'Download URL (https://…)' }, { name: 'kind', placeholder: 'Kind (logo, pdf…)' }]} />}
+          {err && <p className="np-err" style={{ marginTop: '0.6rem' }}>{err}</p>}
+        </div>
+      )}
       {files === null ? <p className="quote-sub">Loading…</p> : files.length === 0 ? <p className="quote-sub">No files yet. Final assets will appear here to download.</p> : (
         <div className="file-list">
           {files.map((f) => (
-            <a className="file-row reveal in" href={f.url} target="_blank" rel="noopener noreferrer" key={f.id}>
+            <div className="file-row reveal in" key={f.id}>
               <span className="file-kind">{f.kind || 'file'}</span>
-              <span className="file-name">{f.name}</span>
-              <span className="file-dl">Download ↓</span>
-            </a>
+              <a className="file-name" href={`/api/files/${f.id}?dl=1`}>{f.name}</a>
+              {f.size ? <span className="file-size">{fmtSize(f.size)}</span> : null}
+              <a className="file-dl" href={`/api/files/${f.id}?dl=1`}>Download ↓</a>
+              {canManage && <button className="file-del" onClick={() => remove(f.id)} aria-label="Remove file">×</button>}
+            </div>
           ))}
         </div>
       )}
