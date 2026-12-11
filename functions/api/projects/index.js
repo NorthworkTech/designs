@@ -33,7 +33,7 @@ export async function onRequestGet({ request, env }) {
         (SELECT count(*) FROM proofs pr WHERE pr.project_id = p.id AND pr.approved_at IS NULL) AS unapproved_proofs
       FROM projects p
       LEFT JOIN users c ON c.id = p.client_user_id
-      WHERE p.designer_user_id = ${u.id}
+      WHERE p.designer_user_id = ${u.id} OR p.designer_user_id IS NULL
       ORDER BY p.updated_at DESC NULLS LAST, p.created_at DESC`;
   } else {
     rows = await sql`

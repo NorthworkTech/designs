@@ -826,9 +826,6 @@ section[id] { scroll-margin-top: 60px; }
 .rev-note { color: var(--muted); }
 .rev-actions { display: flex; gap: 0.5rem; }
 
-.assign-box { margin-top: 1.4rem; }
-.assign-row { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
-.assign-row .w-input { max-width: 260px; }
 
 .proj-messages { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
 .msg-list { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.2rem; max-height: 420px; overflow: auto; }
@@ -1060,3 +1057,14 @@ section[id] { scroll-margin-top: 60px; }
   .req-when, .req-contact { display: none; }
   .dash-select { max-width: none; flex: 1; }
 }
+
+/* Claim model + request message */
+.unclaimed-flag { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6b34c9; background: #eadcff; padding: 0.12rem 0.5rem; border-radius: 999px; }
+.claim-box { margin: 1.4rem 0; padding: 1rem 1.2rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; font-size: 0.92rem; color: var(--ink-soft); }
+.claim-box.claimed { background: var(--bg-2); border-color: var(--line); }
+.claim-msg { flex-basis: 100%; color: #c0392b; font-size: 0.85rem; }
+
+.req-preview { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--line); cursor: pointer; padding: 0.6rem 1.1rem 0.9rem; color: var(--muted); font-size: 0.92rem; font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req-preview:hover { color: var(--ink); }
+.req-message { margin: 1rem 0; }
+.req-message blockquote { margin: 0.4rem 0 0; padding: 0.9rem 1.1rem; background: var(--bg-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--ink); line-height: 1.6; white-space: pre-wrap; }

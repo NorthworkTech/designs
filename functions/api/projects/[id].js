@@ -20,6 +20,9 @@ export async function onRequestGet({ request, env, params }) {
 }
 
 export function canAccess(u, p) {
-  return u.role === 'admin' || p.designer_user_id === u.id || p.client_user_id === u.id;
+  return u.role === 'admin'
+    || p.designer_user_id === u.id
+    || p.client_user_id === u.id
+    || (u.role === 'designer' && p.designer_user_id == null); // designers may view unclaimed projects to claim them
 }
 const err = (s) => new Response(JSON.stringify({ error: s }), { status: s, headers: { 'content-type': 'application/json' } });

@@ -268,6 +268,7 @@ function ProjectCard({ p, role, onOpen }) {
     <button className="proj-card" onClick={() => onOpen(p.id)}>
       <div className="proj-card-top">
         <span className={`stage-pill stage-${p.status}`}>{STAGE_LABEL[p.status]}</span>
+        {role !== 'client' && !p.designer_name && p.status !== 'delivered' && <span className="unclaimed-flag" title="No designer yet">Unclaimed</span>}
         {p.priority === 'high' && <span className="prio-flag" title="High priority">High priority</span>}
       </div>
       <h3>{p.title}</h3>
@@ -405,7 +406,9 @@ function RequestsSection({ requests, loading, reload, onOpen }) {
         <div className="req-list">
           {shown.map((r) => {
             const open = openId === r.id;
-            const details = r.details && typeof r.details === 'object' ? r.details : null;
+            const details = r.details && typeof r.details === 'object' ? r.details : {};
+            const message = details.message ? String(details.message) : '';
+            const otherFields = Object.entries(details).filter(([k, v]) => k !== 'message' && v != null && v !== '');
             return (
               <div className={`req-card ${open ? 'open' : ''}`} key={r.id}>
                 <button className="req-main" onClick={() => setOpenId(open ? null : r.id)}>
@@ -415,15 +418,23 @@ function RequestsSection({ requests, loading, reload, onOpen }) {
                   <span className="req-contact">{r.email || '—'}</span>
                   <span className="req-caret">{open ? '▾' : '▸'}</span>
                 </button>
+                {message && !open && <button className="req-preview" onClick={() => setOpenId(r.id)}>“{message}”</button>}
                 {open && (
                   <div className="req-detail">
-                    {details && Object.keys(details).length > 0 ? (
+                    {message && (
+                      <div className="req-message">
+                        <span className="quote-label">Message</span>
+                        <blockquote>{message}</blockquote>
+                      </div>
+                    )}
+                    {otherFields.length > 0 && (
                       <dl className="req-fields">
-                        {Object.entries(details).map(([k, v]) => (
+                        {otherFields.map(([k, v]) => (
                           <div key={k}><dt>{k}</dt><dd>{typeof v === 'object' ? JSON.stringify(v) : String(v)}</dd></div>
                         ))}
                       </dl>
-                    ) : <p className="quote-sub" style={{ fontSize: '0.92rem' }}>No extra details were included.</p>}
+                    )}
+                    {!message && otherFields.length === 0 && <p className="quote-sub" style={{ fontSize: '0.92rem' }}>No extra details were included.</p>}
                     <div className="req-actions">
                       {r.status === 'new' && <button className="btn btn-primary btn-sm" onClick={() => convert(r.id)}>Convert to project →</button>}
                       {r.status === 'new' && <button className="btn btn-ghost btn-sm" onClick={() => archive(r.id, 'archived')}>Archive</button>}
@@ -526,8 +537,8 @@ function ProjectDetail({ id, user }) {
 }
 
 function ProjectOverview({ id, p, data, user, canManage, reload }) {
-  const [designerEmail, setDesignerEmail] = useState('');
   const [msg, setMsg] = useState('');
+  const [claimMsg, setClaimMsg] = useState('');
 
   const setStatus = async (status) => {
     await fetch(`/api/projects/${id}/status`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status }) });
@@ -537,10 +548,11 @@ function ProjectOverview({ id, p, data, user, canManage, reload }) {
     await fetch(`/api/projects/${id}/revision`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ delta }) });
     reload();
   };
-  const assign = async () => {
-    if (!designerEmail.trim()) return;
-    await fetch(`/api/projects/${id}/assign`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ designer_email: designerEmail.trim() }) });
-    setDesignerEmail('');
+  const claim = async (release = false) => {
+    setClaimMsg('');
+    const res = await fetch(`/api/projects/${id}/claim`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ release }) });
+    const d = await res.json().catch(() => ({}));
+    if (d.already_claimed) setClaimMsg(`Already claimed${d.designer_name ? ` by ${d.designer_name}` : ''}.`);
     reload();
   };
   const send = async () => {
@@ -604,13 +616,20 @@ function ProjectOverview({ id, p, data, user, canManage, reload }) {
 
         {canManage && <ProjectMeta id={id} p={p} isAdmin={user.role === 'admin'} reload={reload} />}
 
-        {user.role === 'admin' && (
-          <div className="assign-box">
-            <span className="quote-label">Assign designer</span>
-            <div className="assign-row">
-              <input className="w-input" placeholder="designer@email" value={designerEmail} onChange={(e) => setDesignerEmail(e.target.value)} />
-              <button className="btn btn-ghost" onClick={assign}>Assign</button>
-            </div>
+        {canManage && (
+          <div className={`claim-box ${p.designer_name ? 'claimed' : ''}`}>
+            {p.designer_name ? (
+              <>
+                <span><strong>Claimed by {p.designer_name}</strong></span>
+                <button className="btn btn-ghost btn-sm" onClick={() => claim(true)}>Release</button>
+              </>
+            ) : (
+              <>
+                <span>Unclaimed — the first designer to claim it takes it.</span>
+                <button className="btn btn-primary btn-sm" onClick={() => claim(false)}>Claim this project</button>
+              </>
+            )}
+            {claimMsg && <span className="claim-msg">{claimMsg}</span>}
           </div>
         )}
 
