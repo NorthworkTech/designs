@@ -15,6 +15,7 @@ export async function onRequestPost({ request, env, params }) {
   const row = (await sql`
     INSERT INTO messages (project_id, author_user_id, body) VALUES (${params.id}, ${u.id}, ${text})
     RETURNING id, body, created_at`)[0];
+  await sql`UPDATE projects SET updated_at = now() WHERE id = ${params.id}`;
   return Response.json({ ok: true, message: { ...row, author_name: u.name, author_role: u.role } });
 }
 const j = (s) => new Response(JSON.stringify({ error: s }), { status: s, headers: { 'content-type': 'application/json' } });

@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env, params }) {
   if (!d) return new Response(JSON.stringify({ error: 'designer_not_found', hint: 'They must sign in once before being assigned.' }), { status: 404, headers: { 'content-type': 'application/json' } });
   // Promote to designer if they aren't admin already.
   if (d.role === 'client') await sql`UPDATE users SET role = 'designer' WHERE id = ${d.id}`;
-  await sql`UPDATE projects SET designer_user_id = ${d.id} WHERE id = ${params.id}`;
+  await sql`UPDATE projects SET designer_user_id = ${d.id}, updated_at = now() WHERE id = ${params.id}`;
   return Response.json({ ok: true });
 }
 const j = (s) => new Response(JSON.stringify({ error: s }), { status: s, headers: { 'content-type': 'application/json' } });

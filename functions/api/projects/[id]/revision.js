@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env, params }) {
   if (!p) return j(404);
   if (!(u.role === 'admin' || p.designer_user_id === u.id)) return j(403);
   const next = Math.max(0, (p.revisions_used || 0) + delta);
-  await sql`UPDATE projects SET revisions_used = ${next} WHERE id = ${params.id}`;
+  await sql`UPDATE projects SET revisions_used = ${next}, updated_at = now() WHERE id = ${params.id}`;
   return Response.json({ ok: true, revisions_used: next, revisions_included: p.revisions_included });
 }
 const j = (s) => new Response(JSON.stringify({ error: s }), { status: s, headers: { 'content-type': 'application/json' } });
