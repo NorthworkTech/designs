@@ -8,12 +8,9 @@ import FontPairing from './pages/tools/FontPairing.jsx';
 import LogoMockup from './pages/tools/LogoMockup.jsx';
 import KitExport from './pages/tools/KitExport.jsx';
 import BrandAssets from './pages/tools/BrandAssets.jsx';
-import GuidePocket from './pages/GuidePocket.jsx';
+import Fio from './pages/Fio.jsx';
 import Work from './pages/Work.jsx';
 import Dashboard from './pages/Dashboard.jsx';
-
-/* Editable: shown in the hero availability pill */
-const AVAILABILITY = 'December 3';
 
 const SERVICES = [
   {
@@ -153,10 +150,10 @@ function Nav() {
 }
 
 function HeroHeadline() {
-  // Word-by-word blur-in reveal (Zen-style). "speaks for itself" is the coral accent.
+  // Word-by-word blur-in reveal. "your brand." is the accent.
   const words = [
-    { t: 'Design' }, { t: 'that' }, { br: true },
-    { t: 'speaks', accent: true }, { t: 'for', accent: true }, { t: 'itself.', accent: true },
+    { t: 'Graphic' }, { t: 'design' }, { br: true },
+    { t: 'for' }, { t: 'your', accent: true }, { t: 'brand.', accent: true },
   ];
   let i = 0;
   return (
@@ -436,14 +433,14 @@ function Hero() {
         <p className="eyebrow reveal in">Northdraft Studios</p>
         <HeroHeadline />
         <p className="availability reveal in" style={{ transitionDelay: '480ms' }}>
-          <span className="avail-dot" /> Booking new projects · Next opening <strong>{AVAILABILITY}</strong>
+          <span className="avail-dot" /> Currently booking new projects
         </p>
         <p className="hero-sub reveal in" style={{ transitionDelay: '520ms' }}>
           An online graphic design studio. Custom logos, brand identity, print,
           presentations, and websites.
         </p>
         <div className="hero-actions reveal in" style={{ transitionDelay: '600ms' }}>
-          <Link to="/quote" className="btn btn-primary">Get an instant quote</Link>
+          <Link to="/quote" className="btn btn-primary">Get a quote</Link>
           <a href="#services" className="btn btn-ghost">Explore services</a>
         </div>
         <p className="hero-meta reveal in" style={{ transitionDelay: '680ms' }}>
@@ -469,7 +466,7 @@ function Services() {
     <section className="section band-white" id="services">
       <Reveal className="section-head">
         <p className="eyebrow">Our Services</p>
-        <h2>Everything your brand needs.</h2>
+        <h2>Design services.</h2>
       </Reveal>
 
       <Reveal className="features">
@@ -584,7 +581,7 @@ function Gallery() {
     <section className="section" id="work">
       <Reveal className="section-head">
         <p className="eyebrow">Our Work</p>
-        <h2>Designs we're proud of.</h2>
+        <h2>Selected work.</h2>
       </Reveal>
 
       <div className="gallery">
@@ -630,7 +627,7 @@ function Products() {
       <BandArt />
       <Reveal className="band-inner">
         <p className="eyebrow eyebrow-light">Physical Products</p>
-        <h2>From the screen to your hands.</h2>
+        <h2>Print and physical products.</h2>
         <p className="band-sub">
           Beyond digital design, we produce and ship physical products — printed, packaged,
           and delivered.
@@ -705,7 +702,7 @@ function Faq() {
     <section className="section band-white" id="faq">
       <Reveal className="section-head">
         <p className="eyebrow">FAQ</p>
-        <h2>Questions, answered.</h2>
+        <h2>Frequently asked questions.</h2>
       </Reveal>
       <Reveal className="faq-list">
         {FAQS.map((item) => (
@@ -811,7 +808,7 @@ function Footer() {
           <Link to="/work">Our work</Link>
           <Link to="/quote">Get a quote</Link>
           <Link to="/tools">Free tools</Link>
-          <Link to="/guide-pocket">Guide &amp; Pocket</Link>
+          <Link to="/fio">Fio</Link>
           <a href="https://community.northwork.app" target="_blank" rel="noopener noreferrer">Community</a>
           <a href="/#faq">FAQ</a>
         </nav>
@@ -843,7 +840,8 @@ export default function App() {
       <Route path="/tools/mockup" element={<LogoMockup />} />
       <Route path="/tools/kit" element={<KitExport />} />
       <Route path="/tools/brand-assets" element={<BrandAssets />} />
-      <Route path="/guide-pocket" element={<GuidePocket />} />
+      <Route path="/fio" element={<Fio />} />
+      <Route path="/guide-pocket" element={<Fio />} />
       <Route path="/work" element={<Work />} />
       <Route path="/portal" element={<Dashboard />} />
       <Route path="/admin" element={<Dashboard />} />

@@ -749,7 +749,7 @@ section[id] { scroll-margin-top: 60px; }
 .footer-links a { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
 .footer-links a:hover { color: var(--ink); }
 
-/* ---------- Guide & Pocket page ---------- */
+/* ---------- Fio page ---------- */
 .gp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: var(--max); margin: 0 auto; }
 .gp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.3rem 1.7rem; }
 .gp-media { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); line-height: 0; margin-bottom: 1.2rem; }

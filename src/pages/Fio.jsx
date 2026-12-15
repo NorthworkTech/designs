@@ -4,7 +4,7 @@ import PageShell from './PageShell.jsx';
 const OFFERINGS = [
   {
     title: 'App icons',
-    body: 'Crisp, legible icons tuned for the Guide app grid — every size exported and ready to ship.',
+    body: 'Crisp, legible icons tuned for the Fio app grid — every size exported and ready to ship.',
     art: (
       <svg viewBox="0 0 320 200" className="gp-art" aria-hidden="true">
         <defs>
@@ -24,22 +24,19 @@ const OFFERINGS = [
     ),
   },
   {
-    title: 'Pocket screens',
-    body: 'Purpose-built 1-bit artwork for Pocket’s 480×800 e-ink display — high-contrast, dither-aware, and sharp on paper-like screens.',
+    title: 'Feature graphics',
+    body: 'Promotional and feature images that explain Fio at a glance — on-brand and sized for every placement.',
     art: (
       <svg viewBox="0 0 320 200" className="gp-art" aria-hidden="true">
-        <rect width="320" height="200" fill="#1b1c20" />
-        <rect x="120" y="24" width="80" height="150" rx="10" fill="#0b0b0c" stroke="#3a3b40" strokeWidth="2" />
-        <rect x="128" y="32" width="64" height="134" rx="4" fill="#f6f6f2" />
-        {/* 1-bit content: bold title + dithered block */}
-        <rect x="136" y="42" width="48" height="8" fill="#0b0b0c" />
-        <rect x="136" y="54" width="34" height="5" fill="#0b0b0c" />
-        <g fill="#0b0b0c">
-          {Array.from({ length: 8 }).map((_, r) => Array.from({ length: 12 }).map((_, c) => ((r + c) % 2 === 0 ? <rect key={`${r}-${c}`} x={136 + c * 4} y={70 + r * 4} width="2" height="2" /> : null)))}
-        </g>
-        <rect x="136" y="112" width="48" height="6" fill="#0b0b0c" />
-        <rect x="136" y="122" width="40" height="6" fill="#0b0b0c" />
-        <rect x="136" y="150" width="48" height="10" rx="3" fill="#0b0b0c" />
+        <defs>
+          <linearGradient id="gpc" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#36d0f6" /><stop offset="0.55" stopColor="#2b5cf0" /><stop offset="1" stopColor="#6b27d6" /></linearGradient>
+        </defs>
+        <rect width="320" height="200" fill="#f1efe9" />
+        <rect x="40" y="36" width="240" height="128" rx="12" fill="url(#gpc)" />
+        <rect x="60" y="62" width="120" height="12" rx="6" fill="#ffffff" opacity="0.95" />
+        <rect x="60" y="82" width="86" height="8" rx="4" fill="#ffffff" opacity="0.7" />
+        <rect x="60" y="116" width="70" height="20" rx="10" fill="#ffffff" />
+        <circle cx="232" cy="100" r="34" fill="#ffffff" opacity="0.14" />
       </svg>
     ),
   },
@@ -65,14 +62,14 @@ const OFFERINGS = [
   },
 ];
 
-export default function GuidePocket() {
+export default function Fio() {
   return (
     <PageShell>
       <main className="quote-main">
         <div className="quote-intro">
-          <p className="eyebrow">Design for Guide &amp; Pocket</p>
-          <h1>Designed for the Guide ecosystem.</h1>
-          <p className="quote-sub">App icons, Pocket e-ink screens, and store screenshots — made to spec for Guide and the Pocket device, by Northdraft Studios.</p>
+          <p className="eyebrow">Design for Fio</p>
+          <h1>App design for Fio.</h1>
+          <p className="quote-sub">App icons, feature graphics, and store screenshots — made to spec for Fio, by Northdraft Studios.</p>
           <div className="hero-actions" style={{ justifyContent: 'center', marginTop: '1.6rem' }}>
             <Link to="/start?service=Something%20else" className="btn btn-primary">Start a project</Link>
             <Link to="/quote" className="btn btn-ghost">Get an estimate</Link>
@@ -89,12 +86,7 @@ export default function GuidePocket() {
           ))}
         </div>
 
-        <div className="gp-spec">
-          <span className="quote-label">Pocket spec</span>
-          <p>Pocket is a <strong>1-bit, 480×800 e-ink</strong> device. We design high-contrast, dither-aware artwork that stays crisp on its paper-like screen.</p>
-        </div>
-
-        <p className="tools-cta">Building on Guide or Pocket? <Link to="/start?service=Something%20else">Tell us what you need →</Link></p>
+        <p className="tools-cta">Building on Fio? <Link to="/start?service=Something%20else">Tell us what you need →</Link></p>
       </main>
     </PageShell>
   );
