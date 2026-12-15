@@ -73,8 +73,8 @@ export default function BriefWizard() {
       <main className="quote-main wizard">
         <div className="quote-intro">
           <p className="eyebrow">Project Brief</p>
-          <h1>Tell us about it.</h1>
-          <p className="quote-sub">A few questions become a clear brief for your designer.</p>
+          <h1>Tell us about your project.</h1>
+          <p className="quote-sub">A few questions to build a clear brief for your designer.</p>
           {estimate && (
             <p className="brief-estimate">From your quote · <strong>{presetService}</strong> · {estimate}</p>
           )}
@@ -142,7 +142,7 @@ export default function BriefWizard() {
                 <>
                   <div className="quote-field">
                     <label className="quote-label" htmlFor="insp">Examples or inspiration (optional)</label>
-                    <textarea id="insp" className="w-input" rows="3" value={f.inspiration} onChange={(e) => set('inspiration', e.target.value)} placeholder="Links or names of designs you love." />
+                    <textarea id="insp" className="w-input" rows="3" value={f.inspiration} onChange={(e) => set('inspiration', e.target.value)} placeholder="Links or names of designs for reference." />
                   </div>
                   <div className="quote-field">
                     <span className="quote-label">Deadline</span>

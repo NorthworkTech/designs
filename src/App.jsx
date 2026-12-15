@@ -52,7 +52,7 @@ const CASE_STUDIES = [];
 const FAQS = [
   {
     q: 'What services does Northdraft Studios offer?',
-    a: "We're an online graphic design studio. Our specialties include custom logo and icon design, posters and flyers, presentations, business cards and stickers, and full websites. If you need something design-related that isn't listed, just ask.",
+    a: "We're an online graphic design studio. Our specialties include custom logo and icon design, posters and flyers, presentations, business cards and stickers, and full websites. If you need something design-related that isn't listed, contact us.",
   },
   {
     q: 'How much does a custom logo cost?',
@@ -640,7 +640,7 @@ function Products() {
 
 const FALLBACK_REVIEW = {
   body: 'Clear communication from start to finish, and the final work was exactly what we needed. Delivered on time.',
-  author_name: 'M. Magic',
+  author_name: 'Northdraft client',
   rating: 5,
 };
 
@@ -663,7 +663,7 @@ function Reviews() {
           <blockquote>{review.body}</blockquote>
           <figcaption>
             {review.rating ? <span className="stars">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span> : null}
-            {' '}— {review.author_name || 'A happy client'}
+            {' '}— {review.author_name || 'Northdraft client'}
           </figcaption>
         </Reveal>
       </div>

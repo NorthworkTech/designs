@@ -16,7 +16,7 @@ export default function ToolsHub() {
         <div className="quote-intro">
           <p className="eyebrow">Free Tools</p>
           <h1>Free tools.</h1>
-          <p className="quote-sub">Simple tools for your own projects. When you'd rather have it done for you, that's us.</p>
+          <p className="quote-sub">Simple tools for your own projects. If you'd rather have it done for you, we can help.</p>
         </div>
         <div className="tools-grid">
           {TOOLS.map((t) => (
