@@ -130,7 +130,7 @@ function Nav() {
     <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-inner">
         <a href="#top" className="brand">
-          <img src="/logo.png" alt="" className="brand-logo" />
+          <img src="/logo.png?v=2" alt="" className="brand-logo" />
           Northdraft<span>Studios</span>
         </a>
         <nav className="nav-links">
@@ -268,13 +268,13 @@ function ServiceArt({ index }) {
       <g transform="rotate(-4 120 104)" filter={soft}>
         <rect x="44" y="28" width="150" height="152" rx="6" fill="#ffffff" />
         <rect x="92" y="54" width="54" height="54" rx="13" fill="#14161c" />
-        <image href="/logo.png" x="100" y="62" width="38" height="38" preserveAspectRatio="xMidYMid meet" />
+        <image href="/logo.png?v=2" x="100" y="62" width="38" height="38" preserveAspectRatio="xMidYMid meet" />
         <text x="119" y="140" style={serif} fontSize="19" fontWeight="600" fill="#17181d" textAnchor="middle">Northdraft</text>
         <text x="119" y="155" style={sans} fontSize="7" letterSpacing="4" fill="#9a9992" textAnchor="middle">STUDIOS</text>
       </g>
       <g transform="rotate(9 118 176)" filter={soft}>
         <rect x="56" y="150" width="104" height="60" rx="8" fill={`url(#${G})`} />
-        <image href="/logo.png" x="68" y="162" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
+        <image href="/logo.png?v=2" x="68" y="162" width="20" height="20" preserveAspectRatio="xMidYMid meet" />
         <rect x="68" y="190" width="54" height="3" rx="1.5" fill="#ffffff" opacity="0.9" />
         <rect x="68" y="198" width="36" height="3" rx="1.5" fill="#ffffff" opacity="0.6" />
       </g>
@@ -350,7 +350,7 @@ function ServiceArt({ index }) {
       <g clipPath={`url(#${G}wc)`}>
         <g transform="translate(37,19)">
         <rect width="194" height="20" fill="#ffffff" />
-        <image href="/logo.png" x="12" y="5" width="10" height="10" preserveAspectRatio="xMidYMid meet" />
+        <image href="/logo.png?v=2" x="12" y="5" width="10" height="10" preserveAspectRatio="xMidYMid meet" />
         <text x="26" y="13" style={serif} fontSize="8" fontWeight="600" fill="#17181d">Northdraft</text>
         <rect x="150" y="6" width="34" height="9" rx="4.5" fill={`url(#${G})`} />
         <text x="167" y="12.5" style={sans} fontSize="5" fontWeight="600" fill="#ffffff" textAnchor="middle">Start</text>
@@ -388,12 +388,12 @@ function ServiceArt({ index }) {
       <ellipse cx="156" cy="150" rx="128" ry="18" fill="#15161a" opacity="0.12" filter={`url(#${G}blur)`} />
       <g transform="rotate(-8 150 104)" filter={soft}>
         <rect x="74" y="54" width="176" height="104" rx="11" fill={`url(#${G})`} />
-        <image href="/logo.png" x="200" y="116" width="34" height="34" opacity="0.9" preserveAspectRatio="xMidYMid meet" />
+        <image href="/logo.png?v=2" x="200" y="116" width="34" height="34" opacity="0.9" preserveAspectRatio="xMidYMid meet" />
         <circle cx="112" cy="94" r="40" fill="#ffffff" opacity="0.08" />
       </g>
       <g transform="rotate(5 150 110)" filter={soft}>
         <rect x="60" y="70" width="176" height="104" rx="11" fill="#ffffff" />
-        <image href="/logo.png" x="76" y="84" width="26" height="26" preserveAspectRatio="xMidYMid meet" />
+        <image href="/logo.png?v=2" x="76" y="84" width="26" height="26" preserveAspectRatio="xMidYMid meet" />
         <text x="76" y="134" style={serif} fontSize="17" fontWeight="600" fill="#17181d">Ada Rivera</text>
         <text x="77" y="148" style={sans} fontSize="8" letterSpacing="1.2" fill="#8a8a90">CREATIVE DIRECTOR</text>
         <rect x="76" y="156" width="60" height="2.5" rx="1.25" fill={`url(#${G})`} />
@@ -801,7 +801,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <span className="brand brand-footer">
-          <img src="/logo.png" alt="" className="brand-logo" />
+          <img src="/logo.png?v=2" alt="" className="brand-logo" />
           Northdraft<span>Studios</span>
         </span>
         <nav className="footer-links">

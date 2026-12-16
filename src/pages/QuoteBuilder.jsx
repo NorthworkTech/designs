@@ -126,7 +126,7 @@ export default function QuoteBuilder() {
     <div className="quote-page">
       <header className="quote-topbar">
         <Link to="/" className="brand">
-          <img src="/logo.png" alt="" className="brand-logo" />
+          <img src="/logo.png?v=2" alt="" className="brand-logo" />
           Northdraft<span>Studios</span>
         </Link>
         <Link to="/" className="quote-back">← Back to site</Link>
