@@ -1,3 +1,35 @@
+/* ---------- Fonts (self-hosted Inter) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+/* Inter Display = the same variable font; its optical-size axis renders the
+   display cut at large sizes (used for titles and large numbers). */
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* ---------- Base / Tokens ---------- */
 :root {
   --bg: #f4f3f0;         /* soft neutral off-white (less yellow) */
@@ -21,6 +53,8 @@
   --max: 1140px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Inter Display", "Inter", system-ui, sans-serif;
   font-synthesis: none;
 }
 
@@ -29,7 +63,8 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -38,7 +73,7 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -53,7 +88,7 @@ section[id] { scroll-margin-top: 60px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .eyebrow {
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -68,9 +103,7 @@ section[id] { scroll-margin-top: 60px; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  background: rgba(244, 243, 240, 0.82);
-  backdrop-filter: saturate(140%) blur(14px);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  background: rgba(244, 243, 240, 0.96);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s var(--ease-soft), background 0.3s var(--ease-soft);
 }
@@ -85,7 +118,7 @@ section[id] { scroll-margin-top: 60px; }
   justify-content: space-between;
 }
 .brand {
-  font-family: "EB Garamond", serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -119,7 +152,7 @@ section[id] { scroll-margin-top: 60px; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 500;
   padding: 0.85rem 1.7rem;
@@ -192,7 +225,7 @@ section[id] { scroll-margin-top: 60px; }
   animation: wordIn 0.6s var(--ease) forwards;
 }
 .hero-title .word-accent {
-  font-family: "EB Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 500;
   color: var(--accent);
@@ -243,7 +276,7 @@ section[id] { scroll-margin-top: 60px; }
 }
 .showcase-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
 .showcase-logo { width: clamp(84px, 14vw, 128px); height: auto; filter: drop-shadow(0 16px 36px rgba(46,46,46,0.22)); }
-.showcase-word { font-family: "EB Garamond", serif; font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; }
+.showcase-word { font-family: var(--font-display); font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; }
 .showcase-word em { font-style: normal; color: var(--faint); font-weight: 400; margin-left: 4px; }
 .showcase-tag { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
@@ -290,14 +323,14 @@ section[id] { scroll-margin-top: 60px; }
 .feature-item:hover { background: rgba(46,46,46,0.035); }
 .feature-item.active { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 .feature-num {
-  font-family: "EB Garamond", serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   color: var(--accent);
   width: 2ch;
   flex: none;
 }
 .feature-name {
-  font-family: "EB Garamond", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 2.4vw, 1.6rem);
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -341,7 +374,7 @@ section[id] { scroll-margin-top: 60px; }
   line-height: 0;
 }
 .service-art { display: block; width: 100%; height: auto; }
-.preview-num { font-family: "EB Garamond", serif; font-size: 2.2rem; color: var(--accent); line-height: 1; margin-bottom: 0.9rem; }
+.preview-num { font-family: var(--font-display); font-size: 2.2rem; color: var(--accent); line-height: 1; margin-bottom: 0.9rem; }
 .preview-body h3 { font-size: clamp(1.5rem, 2.6vw, 1.95rem); margin-bottom: 0.7rem; }
 .preview-body p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; max-width: 42ch; }
 @keyframes previewIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -417,7 +450,7 @@ section[id] { scroll-margin-top: 60px; }
 .reviews { max-width: 900px; }
 .quote { text-align: center; }
 .quote blockquote {
-  font-family: "EB Garamond", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.7rem, 4vw, 2.7rem);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -436,7 +469,7 @@ section[id] { scroll-margin-top: 60px; }
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   padding: 1.8rem 0.25rem;
   background: none; border: none; cursor: pointer; text-align: left;
-  font-family: "EB Garamond", serif;
+  font-family: var(--font-display);
   font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em;
   color: var(--ink);
   transition: color 0.2s var(--ease-soft);
@@ -482,7 +515,7 @@ section[id] { scroll-margin-top: 60px; }
   border-radius: 10px;
   padding: 0.85rem 1rem;
   color: var(--bg);
-  font-family: "Bricolage Grotesque", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1rem;
   resize: vertical;
   transition: border-color 0.2s var(--ease-soft), background 0.2s var(--ease-soft);
@@ -595,7 +628,7 @@ section[id] { scroll-margin-top: 60px; }
 .quote-back:hover { color: var(--ink); }
 .quote-main { max-width: var(--max); margin: 0 auto; padding: 56px 30px 120px; }
 .quote-intro { text-align: center; max-width: 620px; margin: 0 auto 3rem; }
-.quote-intro h1 { font-family: "EB Garamond", serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 500; margin: 0.3rem 0 1rem; }
+.quote-intro h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 500; margin: 0.3rem 0 1rem; }
 .quote-sub { color: var(--muted); font-size: 1.1rem; }
 
 .quote-grid { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 32px; align-items: start; }
@@ -604,7 +637,7 @@ section[id] { scroll-margin-top: 60px; }
 .quote-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--faint); font-weight: 600; }
 .service-chips, .opt-chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip {
-  font-family: "Bricolage Grotesque", sans-serif; font-size: 0.95rem; font-weight: 500;
+  font-family: var(--font-sans); font-size: 0.95rem; font-weight: 500;
   padding: 0.6rem 1.1rem; border-radius: 999px;
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
   cursor: pointer; transition: all 0.2s var(--ease-soft);
@@ -622,7 +655,7 @@ section[id] { scroll-margin-top: 60px; }
   padding: 2rem; box-shadow: 0 16px 34px -20px rgba(38,38,42,0.45);
   display: flex; flex-direction: column; gap: 0.8rem;
 }
-.quote-price { font-family: "EB Garamond", serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+.quote-price { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
 .quote-note { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 .quote-price-card .btn { width: 100%; justify-content: center; }
 .quote-cta { margin-top: 0.5rem; }
@@ -647,7 +680,7 @@ section[id] { scroll-margin-top: 60px; }
 /* ---------- Form inputs (wizard/tools) ---------- */
 .w-input {
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
-  padding: 0.75rem 0.95rem; font-family: "Bricolage Grotesque", sans-serif; font-size: 1rem;
+  padding: 0.75rem 0.95rem; font-family: var(--font-sans); font-size: 1rem;
   color: var(--ink); width: 100%; transition: border-color 0.2s var(--ease-soft);
 }
 .w-input:focus { outline: none; border-color: var(--accent); }
@@ -662,13 +695,13 @@ section[id] { scroll-margin-top: 60px; }
 .wizard-card { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; display: flex; flex-direction: column; gap: 1.4rem; }
 .wizard-nav { display: flex; align-items: center; gap: 1rem; margin-top: 0.4rem; }
 .wizard-done { max-width: 480px; margin: 0 auto; text-align: center; align-items: center; }
-.wizard-done h3 { font-family: "EB Garamond", serif; font-size: 1.8rem; }
+.wizard-done h3 { font-family: var(--font-display); font-size: 1.8rem; }
 
 /* ---------- Tools hub ---------- */
 .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: var(--max); margin: 0 auto; }
 .tool-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease); }
 .tool-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(38,38,42,0.3); border-color: var(--line-strong); }
-.tool-card h3 { font-family: "EB Garamond", serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+.tool-card h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.5rem; }
 .tool-card p { color: var(--muted); font-size: 0.98rem; margin-bottom: 1rem; }
 .tool-go { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
 .tools-cta { text-align: center; margin-top: 2.5rem; color: var(--muted); }
@@ -678,7 +711,7 @@ section[id] { scroll-margin-top: 60px; }
 .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); max-width: var(--max); margin: 0 auto; height: 320px; }
 .swatch { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 1.4rem; }
 .swatch-lock { position: absolute; top: 12px; right: 12px; background: none; border: none; cursor: pointer; font-size: 1rem; opacity: 0.8; }
-.swatch-hex { background: rgba(255,255,255,0.14); border: none; color: inherit; font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.04em; padding: 0.35rem 0.7rem; border-radius: 7px; cursor: pointer; }
+.swatch-hex { background: rgba(255,255,255,0.14); border: none; color: inherit; font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.04em; padding: 0.35rem 0.7rem; border-radius: 7px; cursor: pointer; }
 .palette-actions { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
 
 /* ---------- Font pairing ---------- */
@@ -729,19 +762,19 @@ section[id] { scroll-margin-top: 60px; }
 .cs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cs-meta { padding: 1.1rem 1.3rem 1.4rem; }
 .cs-type { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; }
-.cs-meta h3 { font-family: "EB Garamond", serif; font-size: 1.35rem; margin-top: 0.3rem; }
-.cs-modal { position: fixed; inset: 0; z-index: 200; background: rgba(20,19,16,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; animation: lb-fade 0.2s var(--ease-soft); }
+.cs-meta h3 { font-family: var(--font-display); font-size: 1.35rem; margin-top: 0.3rem; }
+.cs-modal { position: fixed; inset: 0; z-index: 200; background: rgba(20,19,16,0.72); display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; animation: lb-fade 0.2s var(--ease-soft); }
 .cs-dialog { position: relative; background: var(--surface); border-radius: var(--radius); max-width: 860px; width: 100%; max-height: 90vh; overflow: auto; }
 .cs-ba { display: grid; grid-template-columns: 1fr 1fr; }
 .cs-ba figure { margin: 0; position: relative; }
 .cs-ba img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
 .cs-ba figcaption { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 6px; }
 .cs-body { padding: 2rem 2.2rem 2.4rem; }
-.cs-body h3 { font-family: "EB Garamond", serif; font-size: 1.8rem; margin: 0.3rem 0 1rem; }
+.cs-body h3 { font-family: var(--font-display); font-size: 1.8rem; margin: 0.3rem 0 1rem; }
 .cs-sec { color: var(--muted); margin-bottom: 0.8rem; line-height: 1.6; }
 .cs-sec b { color: var(--faint); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; font-weight: 600; display: block; margin-bottom: 0.2rem; }
-.cs-quote { font-family: "EB Garamond", serif; font-size: 1.3rem; line-height: 1.4; color: var(--ink); margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-.cs-quote cite { display: block; font-family: "Bricolage Grotesque", sans-serif; font-style: normal; font-size: 0.9rem; color: var(--faint); margin-top: 0.6rem; }
+.cs-quote { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; color: var(--ink); margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.cs-quote cite { display: block; font-family: var(--font-sans); font-style: normal; font-size: 0.9rem; color: var(--faint); margin-top: 0.6rem; }
 @media (max-width: 760px) { .cs-grid { grid-template-columns: 1fr; } .cs-ba { grid-template-columns: 1fr; } }
 
 /* ---------- Footer links ---------- */
@@ -754,7 +787,7 @@ section[id] { scroll-margin-top: 60px; }
 .gp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.3rem 1.7rem; }
 .gp-media { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); line-height: 0; margin-bottom: 1.2rem; }
 .gp-art { display: block; width: 100%; height: auto; }
-.gp-card h3 { font-family: "EB Garamond", serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+.gp-card h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; }
 .gp-card p { color: var(--muted); font-size: 0.98rem; line-height: 1.6; }
 .gp-spec { max-width: 760px; margin: 3rem auto 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem 2rem; }
 .gp-spec p { color: var(--muted); margin-top: 0.5rem; line-height: 1.6; }
@@ -779,9 +812,9 @@ section[id] { scroll-margin-top: 60px; }
 
 /* ---------- Dashboard / Portal ---------- */
 .dash-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; max-width: var(--max); margin: 0 auto 2.5rem; flex-wrap: wrap; }
-.dash-title { font-family: "EB Garamond", serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; }
-.dash-h2 { font-family: "EB Garamond", serif; font-size: 1.6rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; max-width: var(--max); margin-left: auto; margin-right: auto; }
-.dash-count { font-family: "Bricolage Grotesque", sans-serif; font-size: 0.85rem; background: var(--accent); color: #fff; border-radius: 999px; padding: 0.1rem 0.6rem; }
+.dash-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; }
+.dash-h2 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; max-width: var(--max); margin-left: auto; margin-right: auto; }
+.dash-count { font-family: var(--font-sans); font-size: 0.85rem; background: var(--accent); color: #fff; border-radius: 999px; padding: 0.1rem 0.6rem; }
 .dash-table { max-width: var(--max); margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .dash-row { display: grid; grid-template-columns: 0.8fr 1fr 1.4fr 0.7fr 1.4fr; gap: 1rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--line); font-size: 0.92rem; align-items: center; }
 .dash-row:last-child { border-bottom: none; }
@@ -799,7 +832,7 @@ section[id] { scroll-margin-top: 60px; }
 .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: var(--max); margin: 0 auto; }
 .proj-card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; cursor: pointer; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .proj-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px -20px rgba(38,38,42,0.3); }
-.proj-card h3 { font-family: "EB Garamond", serif; font-size: 1.3rem; margin: 0.7rem 0 0.3rem; }
+.proj-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0.7rem 0 0.3rem; }
 .proj-card p { color: var(--muted); font-size: 0.9rem; }
 
 .stage-pill { display: inline-block; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--bg-2); color: var(--muted); }
@@ -810,7 +843,7 @@ section[id] { scroll-margin-top: 60px; }
 
 .proj-detail { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 28px; max-width: var(--max); margin: 0 auto; align-items: start; }
 .proj-main { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; }
-.proj-name { font-family: "EB Garamond", serif; font-size: 1.8rem; }
+.proj-name { font-family: var(--font-display); font-size: 1.8rem; }
 .proj-sub { color: var(--muted); margin: 0.3rem 0 1.5rem; font-size: 0.95rem; }
 
 .stage-track { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.6rem; }
@@ -846,7 +879,7 @@ section[id] { scroll-margin-top: 60px; }
 .rev-mod-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: var(--max); margin: 0 auto; }
 .rev-mod { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
 .rev-mod-stars { color: var(--accent); margin-bottom: 0.5rem; }
-.rev-mod-body { font-family: "EB Garamond", serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 1rem; }
+.rev-mod-body { font-family: var(--font-display); font-size: 1.1rem; color: var(--ink); margin-bottom: 1rem; }
 .rev-mod-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.85rem; color: var(--faint); flex-wrap: wrap; }
 .review-form { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.7rem; }
 .star-pick { display: flex; gap: 0.2rem; }
@@ -856,7 +889,7 @@ section[id] { scroll-margin-top: 60px; }
 
 /* ---------- Project tabs & panels ---------- */
 .proj-tabs { display: flex; gap: 6px; max-width: var(--max); margin: 0 auto 1.6rem; flex-wrap: wrap; }
-.proj-tab { font-family: "Bricolage Grotesque", sans-serif; font-size: 0.9rem; font-weight: 500; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.2s var(--ease-soft); }
+.proj-tab { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.2s var(--ease-soft); }
 .proj-tab:hover { color: var(--ink); }
 .proj-tab.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .panel { max-width: var(--max); margin: 0 auto; }
@@ -914,7 +947,7 @@ section[id] { scroll-margin-top: 60px; }
   display: inline-block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--accent); font-weight: 600; margin-bottom: 0.5rem;
 }
-.work-head h2 { font-family: "EB Garamond", serif; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 500; margin: 0; }
+.work-head h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 500; margin: 0; }
 .work-summary { color: var(--muted); font-size: 1.05rem; line-height: 1.65; margin: 0; }
 
 .work-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 3rem; }
@@ -935,7 +968,7 @@ section[id] { scroll-margin-top: 60px; }
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem 2.6rem;
   border-top: 1px solid var(--line); padding-top: 2.4rem;
 }
-.work-block h3 { font-family: "EB Garamond", serif; font-size: 1.4rem; font-weight: 500; margin: 0 0 0.6rem; }
+.work-block h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; margin: 0 0 0.6rem; }
 .work-block p { color: var(--muted); line-height: 1.7; margin: 0; }
 .work-block ul { margin: 0; padding-left: 1.1rem; color: var(--muted); line-height: 1.7; }
 .work-block li { margin-bottom: 0.35rem; }
@@ -963,7 +996,7 @@ section[id] { scroll-margin-top: 60px; }
 .dash-main { max-width: var(--max); }
 
 .dash-nav { display: flex; gap: 4px; max-width: var(--max); margin: 0 auto 2rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.dash-navbtn { background: none; border: none; cursor: pointer; font-family: "Bricolage Grotesque", sans-serif; font-size: 0.95rem; color: var(--muted); padding: 0.7rem 1rem; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s var(--ease); }
+.dash-navbtn { background: none; border: none; cursor: pointer; font-family: var(--font-sans); font-size: 0.95rem; color: var(--muted); padding: 0.7rem 1rem; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s var(--ease); }
 .dash-navbtn:hover { color: var(--ink); }
 .dash-navbtn.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
 
@@ -973,7 +1006,7 @@ section[id] { scroll-margin-top: 60px; }
 .stat-tile.clickable { cursor: pointer; }
 .stat-tile.clickable:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -20px rgba(38,38,42,0.35); }
 .stat-tile.accent { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-.stat-value { font-family: "EB Garamond", serif; font-size: 2.1rem; font-weight: 500; line-height: 1; color: var(--ink); }
+.stat-value { font-family: var(--font-display); font-size: 2.1rem; font-weight: 500; line-height: 1; color: var(--ink); }
 .stat-label { font-size: 0.82rem; color: var(--muted); }
 
 .over-block { max-width: var(--max); margin: 0 auto 2.6rem; }

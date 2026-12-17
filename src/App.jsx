@@ -197,8 +197,8 @@ function HeroArt() {
 /* Per-service graphic — rich "finished work" compositions shown in the preview */
 function ServiceArt({ index }) {
   const G = `sg${index}`;
-  const sans = { fontFamily: '"Bricolage Grotesque", sans-serif' };
-  const serif = { fontFamily: '"EB Garamond", Georgia, serif' };
+  const sans = { fontFamily: '"Inter", sans-serif' };
+  const serif = { fontFamily: '"Inter Display", "Inter", sans-serif' };
   const sh = `url(#${G}sh)`;
   const soft = `url(#${G}soft)`;
 
